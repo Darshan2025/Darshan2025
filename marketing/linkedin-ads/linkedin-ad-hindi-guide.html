@@ -1,0 +1,1226 @@
+<title>LinkedIn Ad Banane Ki Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Familjen+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+
+<style>
+:root{
+  --paper:#F4F3EE; --card:#FFFFFF; --card-2:#EBEAE3; --sunk:#E4E2D9;
+  --ink:#1A1913; --ink-2:#4A483D; --muted:#7C7A6C; --rule:#DAD8CE; --rule-2:#C1BEB1;
+  --go:#0B6E3F; --go-soft:#DCEEE3;
+  --li:#0A66C2; --li-soft:#DEEBF8; --on-li:#FFFFFF;
+  --warn:#9A5806; --warn-soft:#F8E9D0;
+  --stop:#A82718; --stop-soft:#F8E2DE;
+  --shadow:0 1px 2px rgba(26,25,19,.06), 0 10px 26px -14px rgba(26,25,19,.3);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#121210; --card:#1C1C18; --card-2:#242420; --sunk:#171714;
+    --ink:#F2F1EA; --ink-2:#C6C4B8; --muted:#8C8A7C; --rule:#2F2F28; --rule-2:#404037;
+    --go:#4FC98A; --go-soft:#0F2C1E;
+    --li:#6FB1F0; --li-soft:#102639; --on-li:#08131F;
+    --warn:#E2A64F; --warn-soft:#2E2310;
+    --stop:#FF8878; --stop-soft:#341814;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121210; --card:#1C1C18; --card-2:#242420; --sunk:#171714;
+  --ink:#F2F1EA; --ink-2:#C6C4B8; --muted:#8C8A7C; --rule:#2F2F28; --rule-2:#404037;
+  --go:#4FC98A; --go-soft:#0F2C1E;
+  --li:#6FB1F0; --li-soft:#102639; --on-li:#08131F;
+  --warn:#E2A64F; --warn-soft:#2E2310;
+  --stop:#FF8878; --stop-soft:#341814;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px -16px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:920px; margin:0 auto; padding:0 22px 110px}
+h1,h2,h3,h4{font-family:"Familjen Grotesk", ui-sans-serif, system-ui, sans-serif; margin:0; line-height:1.15; text-wrap:balance; letter-spacing:-.015em; font-weight:700}
+h1{font-size:clamp(2rem,5.5vw,3.1rem)}
+h2{font-size:clamp(1.45rem,3.4vw,2rem)}
+h3{font-size:1.2rem}
+h4{font-size:1rem}
+p{margin:0}
+a{color:var(--li); text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--go); outline-offset:3px; border-radius:3px}
+
+.mono{font-family:"DM Mono", ui-monospace, monospace}
+.eyebrow{font-family:"DM Mono",monospace; font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted)}
+
+/* button label = exact text on the real LinkedIn screen */
+.b{
+  display:inline-block; background:var(--li); color:var(--on-li);
+  font-family:"DM Mono",monospace; font-size:.82em; font-weight:500;
+  padding:1px 7px; border-radius:4px; white-space:nowrap; letter-spacing:-.01em;
+}
+.f{
+  display:inline-block; background:var(--card-2); border:1px solid var(--rule-2); color:var(--ink);
+  font-family:"DM Mono",monospace; font-size:.82em; padding:0 6px; border-radius:4px; white-space:nowrap;
+}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:3px solid var(--ink); background:var(--card)}
+.mast-in{max-width:920px; margin:0 auto; padding:48px 22px 38px; display:flex; flex-direction:column; gap:20px}
+.mast h1{max-width:16ch}
+.dek{font-size:1.1rem; color:var(--ink-2); max-width:56ch}
+.pill{display:inline-flex; gap:8px; align-items:center; background:var(--go-soft); color:var(--go); font-family:"DM Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; padding:5px 11px; border-radius:20px; width:fit-content}
+
+/* ---------- part divider ---------- */
+.part{margin-top:70px; padding-top:22px; border-top:3px solid var(--ink); display:flex; flex-direction:column; gap:8px; scroll-margin-top:16px}
+.part .tag{font-family:"DM Mono",monospace; font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--go); font-weight:500}
+.part .time{font-size:.86rem; color:var(--muted)}
+
+.stack{display:flex; flex-direction:column; gap:16px; margin-top:20px}
+.stack-lg{display:flex; flex-direction:column; gap:26px; margin-top:22px}
+.prose{max-width:64ch}
+
+/* ---------- step ---------- */
+.step{background:var(--card); border:1px solid var(--rule); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column}
+.step-top{display:flex; gap:14px; align-items:flex-start; padding:16px 20px; background:var(--card-2); border-bottom:1px solid var(--rule)}
+.step-n{
+  flex:0 0 auto; width:30px; height:30px; border-radius:9px; background:var(--ink); color:var(--paper);
+  font-family:"DM Mono",monospace; font-size:.82rem; font-weight:500;
+  display:flex; align-items:center; justify-content:center;
+}
+.step-in{padding:20px; display:flex; flex-direction:column; gap:16px}
+
+.blk{display:flex; flex-direction:column; gap:8px}
+.blk > .h{
+  font-family:"DM Mono",monospace; font-size:.71rem; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--muted); display:flex; align-items:center; gap:7px;
+}
+.blk > .h::before{content:""; width:14px; height:2px; background:var(--rule-2); flex:0 0 auto}
+.blk.do > .h{color:var(--go)}
+.blk.do > .h::before{background:var(--go)}
+
+.type{
+  background:var(--sunk); border:1px solid var(--rule-2); border-left:4px solid var(--go);
+  border-radius:0 9px 9px 0; padding:12px 14px;
+  font-family:"DM Mono",monospace; font-size:.83rem; line-height:1.7;
+  white-space:pre-wrap; overflow-wrap:anywhere;
+}
+
+/* ---------- fake linkedin screen ---------- */
+.screen{border:1px solid var(--rule-2); border-radius:10px; overflow:hidden; background:var(--card); font-size:.82rem}
+.screen-bar{background:var(--card-2); border-bottom:1px solid var(--rule-2); padding:8px 12px; display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--rule-2); flex:0 0 auto}
+.nav{display:flex; gap:4px; flex-wrap:wrap; padding:10px 12px; border-bottom:1px solid var(--rule); background:var(--card)}
+.nav span{font-family:"DM Mono",monospace; font-size:.76rem; padding:4px 10px; border-radius:6px; color:var(--muted); border:1px solid transparent}
+.nav span.on{background:var(--go-soft); color:var(--go); border-color:var(--go); font-weight:500}
+.screen-body{padding:14px; display:flex; flex-direction:column; gap:9px}
+.row{display:flex; gap:9px; align-items:center; flex-wrap:wrap}
+.box{border:1px solid var(--rule-2); border-radius:7px; padding:8px 11px; background:var(--card); flex:1; min-width:130px; font-size:.82rem}
+.box.on{border:2px solid var(--go); background:var(--go-soft); font-weight:600; color:var(--go)}
+.box .lb{display:block; font-family:"DM Mono",monospace; font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+.caption{font-size:.84rem; color:var(--muted); font-style:italic}
+.point{color:var(--go); font-weight:700}
+
+/* ---------- notes ---------- */
+.note{border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; font-size:.94rem}
+.note.warn{background:var(--warn-soft); border-left:4px solid var(--warn)}
+.note.stop{background:var(--stop-soft); border-left:4px solid var(--stop)}
+.note.ok{background:var(--go-soft); border-left:4px solid var(--go)}
+.note b{font-family:"Familjen Grotesk",sans-serif; font-size:.88rem}
+
+.card{background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; gap:11px}
+.card-2{background:var(--card-2); border:1px solid var(--rule); border-radius:10px; padding:15px 17px; display:flex; flex-direction:column; gap:9px}
+.g2{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px}
+.g3{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px}
+
+ul,ol{margin:0; padding-left:21px; display:flex; flex-direction:column; gap:8px}
+li::marker{color:var(--muted)}
+.bare{list-style:none; padding-left:0}
+.bare li{display:flex; gap:10px}
+.bare .n{flex:0 0 auto; font-family:"DM Mono",monospace; font-size:.78rem; color:var(--go); font-weight:500; margin-top:3px}
+
+.tw{overflow-x:auto; border:1px solid var(--rule); border-radius:10px; background:var(--card)}
+table{border-collapse:collapse; width:100%; min-width:480px; font-size:.9rem}
+th,td{text-align:left; padding:10px 13px; border-bottom:1px solid var(--rule); vertical-align:top}
+thead th{background:var(--card-2); font-family:"DM Mono",monospace; font-size:.67rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:500}
+tbody tr:last-child td{border-bottom:none}
+td.num{text-align:right; font-family:"DM Mono",monospace; font-variant-numeric:tabular-nums}
+
+.toc{background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:18px 20px; margin-top:26px; display:flex; flex-direction:column; gap:9px}
+.toc a{display:flex; gap:11px; text-decoration:none; color:var(--ink); font-size:.95rem; align-items:baseline}
+.toc a:hover{color:var(--go)}
+.toc .k{font-family:"DM Mono",monospace; font-size:.74rem; color:var(--go); flex:0 0 46px}
+
+footer{margin-top:64px; padding-top:22px; border-top:1px solid var(--rule); color:var(--muted); font-size:.86rem; display:flex; flex-direction:column; gap:6px}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .mast-in{padding:34px 18px 28px}
+  .shell{padding:0 18px 70px}
+  .step-in{padding:16px}
+  .part{margin-top:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="mast">
+  <div class="mast-in">
+    <span class="pill">Zero se shuru &middot; Astonous Ship</span>
+    <h1>LinkedIn pe ad kaise banate hain</h1>
+    <p class="dek">Bhai, tujhe kuch nahi aata &mdash; koi baat nahi. Ye guide maan ke chalti hai ki tune aaj tak koi ad nahi banaya. Har screen, har button, har click likha hai. Bas upar se neeche padhte jaana aur saath saath karte jaana.</p>
+    <div class="note ok" style="max-width:56ch">
+      <b>Ek zaroori baat</b>
+      <p>Jahan bhi <span class="b">Aisa neela box</span> dikhe &mdash; iska matlab hai LinkedIn ki screen pe bilkul yahi shabd likha hoga. Usi ko dhoondhna aur usi pe click karna. Kuch translate mat karna.</p>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+<nav class="toc">
+  <div class="eyebrow" style="margin-bottom:4px">Is guide me kya kya hai</div>
+  <a href="#p0"><span class="k">Part 0</span><span>Ye sab hai kya? (pehle ye padh, 5 minute)</span></a>
+  <a href="#p1"><span class="k">Part 1</span><span>Shuru karne se pehle 5 cheezein jugaadni hain</span></a>
+  <a href="#p2"><span class="k">Part 2</span><span>Ad account banana</span></a>
+  <a href="#p3"><span class="k">Part 3</span><span>Card lagana (paise ka intezaam)</span></a>
+  <a href="#p4"><span class="k">Part 4</span><span>Purane customers ki list upload karna</span></a>
+  <a href="#p5"><span class="k">Part 5</span><span>Campaign banana &mdash; sabse bada part</span></a>
+  <a href="#p6"><span class="k">Part 6</span><span>Form banana (yahi se lead aayegi)</span></a>
+  <a href="#p7"><span class="k">Part 7</span><span>Teen ad banana</span></a>
+  <a href="#p8"><span class="k">Part 8</span><span>Launch karna</span></a>
+  <a href="#p9"><span class="k">Part 9</span><span>Launch ke baad har hafte kya dekhna hai</span></a>
+  <a href="#p10"><span class="k">Part 10</span><span>Founder ko kya bolna hai</span></a>
+  <a href="#p11"><span class="k">Part 11</span><span>Kuch galat ho jaye toh</span></a>
+</nav>
+
+<!-- ============ PART 0 ============ -->
+<div class="part" id="p0">
+  <span class="tag">Part 0</span>
+  <h2>Ye sab hai kya?</h2>
+  <span class="time">5 minute &middot; Sirf padhna hai, kuch karna nahi</span>
+</div>
+
+<div class="stack-lg">
+  <div class="card">
+    <h3>Ek line me poori kahani</h3>
+    <p class="prose">Hum LinkedIn ko paise de rahe hain, taaki wo hamara poster America ke un logon ko dikhaye jo apni company me shipping ka kaam sambhalte hain aur Salesforce use karte hain. Jisko poster pasand aayega, wo apna naam aur email dega. Wahi <strong>lead</strong> hai. Humein 30 din me 10 lead chahiye.</p>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom:14px">Shabdon ka matlab &mdash; ye 8 shabd baar baar aayenge</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Shabd</th><th>Aasan matlab</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ad</strong></td><td>Poster khud. Photo + likha hua text. Jo logon ko dikhega.</td></tr>
+          <tr><td><strong>Campaign</strong></td><td>Poster lagane ka plan. Isme tay hota hai &mdash; kaunse log dekhenge, kitna paisa lagega, kitne din chalega. <em>Ek campaign ke andar kai ad ho sakte hain.</em></td></tr>
+          <tr><td><strong>Campaign Group</strong></td><td>Kai campaign ko ek folder me rakhna. Bas folder samajh le.</td></tr>
+          <tr><td><strong>Audience</strong></td><td>Kaunse log poster dekhenge. Hum choose karenge: America ke, ye job title wale, ye industry wale.</td></tr>
+          <tr><td><strong>Impression</strong></td><td>Poster ek baar kisi ko dikh gaya = 1 impression. Isme paisa nahi katta.</td></tr>
+          <tr><td><strong>Click</strong></td><td>Kisi ne poster pe click kiya. <strong>Yahan paisa katta hai</strong> &mdash; lagbhag $12 per click.</td></tr>
+          <tr><td><strong>Lead</strong></td><td>Click ke baad ek chhota form khulta hai. Jisne form bhar diya, wo lead. Ye hamara asli target hai.</td></tr>
+          <tr><td><strong>Bid</strong></td><td>Ek click ke liye hum maximum kitna dene ko taiyaar hain. Ye hum khud set karenge.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Form website pe nahi, LinkedIn ke andar hi khulega</h3>
+    <p class="prose">Ye samajhna zaroori hai. Normally ad pe click karke log website pe jaate hain aur wahan form bharte hain. Lekin website pe pahunch ke 95% log bhaag jaate hain &mdash; page slow, mobile pe type karna mushkil.</p>
+    <p class="prose" style="margin-top:10px">LinkedIn ka apna form hota hai jo <strong>LinkedIn ke andar hi</strong> khulta hai, aur usme naam-email-company <strong>pehle se bhara aata hai</strong> (LinkedIn profile se). Sirf Submit dabana hota hai. Isiliye 4 guna zyada log form bharte hain. Isko <span class="b">Lead gen form</span> kehte hain, aur hum yahi use karenge.</p>
+  </div>
+
+  <div class="note warn">
+    <b>Paisa kitna lagega, seedhi baat</b>
+    <p>Rozana <strong>$55</strong> (lagbhag &#8377;4,600). 30 din me kul <strong>$1,650</strong> (lagbhag &#8377;1,38,000). Isse lagbhag 15&ndash;18 lead milni chahiye. Ye number pakka nahi hai &mdash; ye ek anumaan hai jo 7 din baad asli data se check karenge. LinkedIn duniya ka sabse mehnga ad platform hai, par B2B me sabse sahi log yahi milte hain.</p>
+  </div>
+</div>
+
+<!-- ============ PART 1 ============ -->
+<div class="part" id="p1">
+  <span class="tag">Part 1</span>
+  <h2>Shuru karne se pehle 5 cheezein jugaadni hain</h2>
+  <span class="time">1 din &middot; Zyadatar founder se maangni hain</span>
+</div>
+
+<div class="stack">
+  <p class="prose">Ye paanch cheezein ek jagah likh le. Beech me ruk ke maangoge toh kaam atak jaayega.</p>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">1</span><div><h3>Company Page ka admin access</h3><p class="caption">Sabse zaroori. Iske bina ad ban hi nahi sakta.</p></div></div>
+    <div class="step-in">
+      <div class="blk"><div class="h">Kaise check kare</div>
+        <p>LinkedIn kholo &rarr; upar left me apni photo pe click &rarr; neeche scroll karo. Agar <span class="f">Astonous</span> naam wala company page <span class="b">Manage</span> ke neeche dikh raha hai, toh tere paas access hai. Nahi dikh raha toh nahi hai.</p>
+      </div>
+      <div class="blk do"><div class="h">Agar access nahi hai</div>
+        <p>Founder ko ye message bhej de, unko bas 30 second lagenge:</p>
+        <div class="type">Sir, LinkedIn ad ke liye mujhe company page ka admin access chahiye.
+
+Aap ye karein:
+Astonous ka LinkedIn Page kholein
+-> Admin tools (upar right me)
+-> Manage admins
+-> Add admin
+-> mera naam search karke "Super admin" select kar dein</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">2</span><div><h3>Credit card ya debit card</h3></div></div>
+    <div class="step-in">
+      <p>International payment enabled hona chahiye, kyunki charge dollar me aayega. Company ka card ho toh sabse achha &mdash; founder se maang le. Apna personal card lagane se bachna, baad me reimburse karana sar dard hai.</p>
+      <div class="note warn"><b>Dhyan</b><p>LinkedIn pehle paisa nahi kaatta. Pehle ad chalta hai, phir kharche ka bill card pe aata hai. Isliye card pe limit theek honi chahiye.</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">3</span><div><h3>Privacy policy ka link</h3></div></div>
+    <div class="step-in">
+      <p>LinkedIn form banane ke liye ye <strong>zaroori</strong> maangta hai &mdash; bina iske form save hi nahi hoga. Browser me astonous.com kholo, bilkul neeche scroll karo, footer me <span class="f">Privacy Policy</span> dhoondho. Us page ka URL copy karke rakh le. Kuch aisa hoga:</p>
+      <div class="type">https://astonous.com/privacy-policy</div>
+      <p class="caption">Agar website pe privacy policy hai hi nahi, toh founder ko turant bata &mdash; ye banwana padega, warna form nahi banega.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">4</span><div><h3>Ad wali image</h3></div></div>
+    <div class="step-in">
+      <p>Jo image founder ne bheji hai (&ldquo;Still leaving Salesforce to print a shipping label?&rdquo; wali) &mdash; wo bilkul sahi hai. Use apne laptop pe download karke ek folder me rakh le.</p>
+      <div class="type">Size    : 1200 x 1200 pixel (square) -- pehle se sahi hai
+Format  : JPG ya PNG
+Weight  : 5 MB se kam</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">5</span><div><h3>Purane customers ki list (Excel me)</h3></div></div>
+    <div class="step-in">
+      <p>Founder se ya Salesforce se nikalwa. Har customer company ka <strong>naam</strong> aur <strong>website</strong> chahiye. Ye Part 4 me use hogi.</p>
+      <div class="type">Company Name          Website
+--------------------  ----------------------
+Sockrates             sockrates.com
+ABC Manufacturing     abcmfg.com
+...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 2 ============ -->
+<div class="part" id="p2">
+  <span class="tag">Part 2</span>
+  <h2>Ad account banana</h2>
+  <span class="time">10 minute &middot; Ek baar ka kaam</span>
+</div>
+
+<div class="stack">
+  <p class="prose">Normal LinkedIn se ad nahi banta. Uska ek alag portal hai &mdash; <strong>Campaign Manager</strong>. Wahan ek &ldquo;ad account&rdquo; banana padta hai. Ye bank account jaisa samajh le: yahin se paisa kharch hoga aur yahin hisaab dikhega.</p>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">1</span><div><h3>Campaign Manager kholo</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Browser me ye type karo</div>
+        <div class="type">linkedin.com/campaignmanager</div>
+      </div>
+      <p>Agar login maange toh apne normal LinkedIn se login kar le. Pehli baar khulne pe ek welcome screen aayegi.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">2</span><div><h3>Naya account banao</h3></div></div>
+    <div class="step-in">
+      <p><span class="b">Create account</span> naam ka button dhoondho aur click karo. Ek chhoti si window khulegi jisme 3 cheezein bharni hain:</p>
+
+      <div class="screen">
+        <div class="screen-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mono" style="font-size:.72rem; color:var(--muted)">Create an ad account</span></div>
+        <div class="screen-body">
+          <div class="box"><span class="lb">Account name</span>Astonous - US Paid Media</div>
+          <div class="box on"><span class="lb">Currency</span>USD &mdash; US Dollar &nbsp; &#9888;</div>
+          <div class="box"><span class="lb">LinkedIn Page</span>Astonous</div>
+        </div>
+      </div>
+      <p class="caption">Screen kuch aisi dikhegi. Green wale par khaas dhyan.</p>
+
+      <div class="note stop">
+        <b>Currency wali galti mat karna</b>
+        <p><span class="f">USD</span> hi select karna. Ek baar select karne ke baad ise <strong>kabhi badla nahi ja sakta</strong> &mdash; naya account banana padega. INR mat chunna, kyunki hamara target America hai aur saare hisaab dollar me aasan padenge.</p>
+      </div>
+
+      <div class="blk"><div class="h">LinkedIn Page wale box me</div>
+        <p>Typing shuru karo &mdash; <span class="f">Astonous</span> &mdash; aur neeche jo suggestion aaye usme se company page select kar lo. <strong>Agar yahan Astonous nahi dikh raha, iska matlab tere paas Part 1 wala admin access nahi hai.</strong> Wapas jaake wo pehle karwana padega.</p>
+      </div>
+
+      <p>Ab <span class="b">Create</span> daba do. Account ban gaya.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">3</span><div><h3>Screen ko pehchano</h3></div></div>
+    <div class="step-in">
+      <p>Ab jo screen khuli hai, ye tera ghar hai. Puri guide me hum yahin ghoomte rahenge. Upar chaar shabd likhe honge:</p>
+
+      <div class="screen">
+        <div class="nav"><span>Plan</span><span class="on">Advertise</span><span>Analyze</span><span>Assets</span></div>
+        <div class="screen-body"><p style="font-size:.85rem; color:var(--muted)">Yahan tumhare campaign ki list dikhegi. Abhi khaali hogi.</p></div>
+      </div>
+
+      <ul class="bare" style="margin-top:4px">
+        <li><span class="n">1</span><span><span class="b">Plan</span> &mdash; isko abhi bhool ja, zaroorat nahi.</span></li>
+        <li><span class="n">2</span><span><span class="b">Advertise</span> &mdash; <strong>yahin campaign aur ad banenge.</strong> Sabse zyada isi pe rahega.</span></li>
+        <li><span class="n">3</span><span><span class="b">Analyze</span> &mdash; launch ke baad result aur leads yahan dikhenge.</span></li>
+        <li><span class="n">4</span><span><span class="b">Assets</span> &mdash; customer list aur form yahan store hote hain.</span></li>
+      </ul>
+      <p class="caption">Bas yahi chaar. Inko yaad kar le, aage har step me inhi ka naam aayega.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 3 ============ -->
+<div class="part" id="p3">
+  <span class="tag">Part 3</span>
+  <h2>Card lagana</h2>
+  <span class="time">5 minute</span>
+</div>
+
+<div class="stack">
+  <div class="step">
+    <div class="step-top"><span class="step-n">1</span><div><h3>Billing page pe jao</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Raasta</div>
+        <p>Screen me sabse upar <strong>dayin taraf (right side)</strong> gear ka icon <span class="f">&#9881;</span> ya apna account naam dikhega. Uspe click karo &rarr; <span class="b">Account settings</span> &rarr; <span class="b">Billing center</span></p>
+      </div>
+      <p>Card ka number, expiry, CVV aur billing address bharo. <span class="b">Save</span> daba do.</p>
+      <div class="note ok"><b>Abhi paisa nahi katega</b><p>Card add karne se koi charge nahi lagta. Ho sakta hai $1 ka temporary hold aaye jo 2-3 din me apne aap wapas ho jata hai. Ye normal hai, ghabrana nahi.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 4 ============ -->
+<div class="part" id="p4">
+  <span class="tag">Part 4</span>
+  <h2>Purane customers ki list upload karna</h2>
+  <span class="time">20 minute kaam + 2 din intezaar</span>
+</div>
+
+<div class="stack">
+  <div class="note warn">
+    <b>Ye kaam sabse pehle karna, aaj hi</b>
+    <p>Founder ne kaha tha &mdash; jo pehle se customer hain unko ad mat dikhao (paisa barbaad hoga). Uske liye unki list LinkedIn ko deni padegi. <strong>LinkedIn ko ise process karne me 24 se 48 ghante lagte hain.</strong> Isliye ye kaam pehle chalu kar de, aur us beech me Part 5 ka campaign banata reh.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">1</span><div><h3>List wale page pe jao</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Raasta &mdash; upar wale menu se</div>
+        <p><span class="b">Assets</span> &rarr; <span class="b">Matched audiences</span> &rarr; <span class="b">Create audience</span> &rarr; <span class="b">Upload a list</span> &rarr; <span class="b">Company list</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">2</span><div><h3>LinkedIn ka template download karo</h3></div></div>
+    <div class="step-in">
+      <p>Us page pe ek link hoga <span class="b">Download template</span>. Uspe click karo &mdash; ek Excel file download hogi jisme khaali columns bane honge. <strong>Apni marzi ki Excel mat banana</strong>, LinkedIn sirf apne wale format ko padhta hai.</p>
+      <div class="blk"><div class="h">Us Excel me ye teen column bharna zaroori hai</div>
+        <div class="type">companyname             -> Sockrates
+companywebsite          -> sockrates.com
+linkedincompanypageurl  -> linkedin.com/company/sockrates</div>
+      </div>
+      <p class="caption">Jitne zyada column bharoge, LinkedIn utni zyada companies pehchan payega. Kam se kam pehle do zaroor bharna.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">3</span><div><h3>List me sirf customers nahi &mdash; aur log bhi daalo</h3></div></div>
+    <div class="step-in">
+      <div class="note stop">
+        <b>Ek problem hai, aur iska hal bhi</b>
+        <p>LinkedIn list tabhi chalata hai jab usme <strong>kam se kam 300 companies</strong> mil jayein. Astonous ke lagbhag 100 customer hain &mdash; sirf unse list banayi toh LinkedIn reject kar dega.</p>
+      </div>
+      <p><strong>Hal:</strong> list me wo saari companies bhi daal de jinko waise bhi ad nahi dikhana chahiye. Ye cheating nahi hai &mdash; ye sab genuinely exclude karne layak hain:</p>
+      <ul>
+        <li>Purane customer jo chhod ke chale gaye</li>
+        <li>Jinhone trial liya par khareeda nahi</li>
+        <li>Jinse abhi sales ki baat chal rahi hai (unhe already pata hai)</li>
+        <li>Competitors ki companies</li>
+        <li>Salesforce partner / consulting companies</li>
+        <li>Astonous khud</li>
+      </ul>
+      <p>Inko milake aksar 300 ho jaati hain.</p>
+      <div class="note warn">
+        <b>Agar phir bhi 300 na ho paayein</b>
+        <p>Tension mat le. Tab ek alag safety net lagayenge: Salesforce me rule bana denge ki jo bhi lead aaye, agar wo pehle se customer hai toh apne aap <em>&ldquo;Existing customer&rdquo;</em> mark ho jaaye. Isse salesperson ka time bachega. Ye founder ko bata dena &mdash; wo samajh jaayenge.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">4</span><div><h3>Upload karo aur naam do</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Audience ka naam ye rakhna</div>
+        <div class="type">EXCLUDE - Existing Customers and Partners</div>
+      </div>
+      <p class="caption">Naam me EXCLUDE bada likha hai taaki aage galti se ise &ldquo;include&rdquo; me na laga de. Ye galti bahut mehngi padti hai.</p>
+      <p>File upload karke <span class="b">Upload</span> daba do. Status <span class="f">Processing</span> dikhega. 1-2 din baad wo <span class="f">Ready</span> ho jaayega. Tab tak aage ka kaam chalu rakh.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 5 ============ -->
+<div class="part" id="p5">
+  <span class="tag">Part 5</span>
+  <h2>Campaign banana</h2>
+  <span class="time">45 minute &middot; Ye sabse bada part hai, aaram se karna</span>
+</div>
+
+<div class="stack">
+  <p class="prose">Yahan hum LinkedIn ko batayenge ki <em>kisko</em> ad dikhana hai, <em>kitna</em> paisa lagana hai aur <em>kitne din</em> chalana hai. Chai bana le, ye 45 minute ka kaam hai.</p>
+
+  <div class="note ok">
+    <b>Hum do campaign banayenge, ek nahi</b>
+    <p>Kyunki do alag tarah ke log hain jo ye product khareed sakte hain:</p>
+    <p><strong>Campaign A</strong> &mdash; Operations wale log (jinko rozana shipping ka dard hota hai). Inko $25 rozana.<br>
+    <strong>Campaign B</strong> &mdash; Salesforce wale log (jo app install karte hain). Inko $30 rozana.</p>
+    <p>Hum pehle B banayenge, phir uski <strong>copy</strong> banake A bana lenge. Copy karne se saara kaam dobara nahi karna padta.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">1</span><div><h3>Campaign group banao (folder)</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Raasta</div>
+        <p><span class="b">Advertise</span> &rarr; <span class="b">Create</span> (neela button) &rarr; <span class="b">Campaign group</span></p>
+      </div>
+      <div class="blk"><div class="h">Ye bharo</div>
+        <div class="type">Name        : US | Astonous Ship | Lead Gen | Launch
+Budget      : 1650        (Total budget, daily nahi)
+Start date  : kal ki date
+End date    : start se 30 din baad</div>
+      </div>
+      <div class="note ok"><b>End date zaroor daalna</b><p>Ye tera sabse bada safety lock hai. End date daal di toh chahe kuch bhi ho jaaye, campaign 30 din baad apne aap band ho jaayega aur $1,650 se ek rupaya zyada kharch nahi hoga. Bina end date ke campaign mahino chalta rehta hai aur kisi ko pata bhi nahi chalta.</p></div>
+      <p><span class="b">Save</span> daba do.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">2</span><div><h3>Campaign banao aur naam do</h3></div></div>
+    <div class="step-in">
+      <p>Ab usi folder ke andar <span class="b">Create</span> &rarr; <span class="b">Campaign</span> daba do.</p>
+      <div class="blk do"><div class="h">Naam bilkul ye rakhna (Campaign B)</div>
+        <div class="type">US | SF Admin + RevOps | LGF | Aug</div>
+      </div>
+      <p class="caption">Naam ajeeb lag raha hoga, par jab 5-6 campaign ho jaate hain toh naam se hi pata chalta hai ki kaunsa kya hai. Abhi mehnat, baad me aaram.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">3</span><div><h3>Objective chuno &mdash; yahan galti sabse zyada hoti hai</h3></div></div>
+    <div class="step-in">
+      <p>Ek screen khulegi jisme teen column me kai options honge. LinkedIn pooch raha hai: &ldquo;tumhe chahiye kya?&rdquo;</p>
+
+      <div class="screen">
+        <div class="screen-bar"><span class="mono" style="font-size:.72rem; color:var(--muted)">Choose your objective</span></div>
+        <div class="screen-body">
+          <div class="row">
+            <div class="box"><span class="lb">Awareness</span>Brand awareness</div>
+            <div class="box"><span class="lb">Consideration</span>Website visits<br>Engagement<br>Video views</div>
+            <div class="box on"><span class="lb">Conversions</span>Lead generation &nbsp;&#10003;<br><span style="font-weight:400; color:var(--muted)">Website conversions<br>Job applicants</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blk do"><div class="h">Sirf ye ek chunna</div>
+        <p>Teesre column <span class="b">Conversions</span> me se <span class="b">Lead generation</span></p>
+      </div>
+
+      <div class="note stop">
+        <b><span class="f">Website visits</span> mat chunna</b>
+        <p>Ye naam sabse aasan lagta hai isliye log yahi chun lete hain &mdash; aur poora paisa barbaad kar dete hain. <span class="f">Website visits</span> ka matlab hai LinkedIn ko sirf click chahiye, uske baad kya hua usse matlab nahi. <span class="f">Lead generation</span> chunne se do faayde: (1) andar wala form unlock hota hai, (2) LinkedIn khaas un logon ko dhoondhta hai jo form bharte hain. Same paisa, bahut alag natija.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">4</span><div><h3>Location &mdash; sirf America</h3></div></div>
+    <div class="step-in">
+      <p>Neeche scroll karo. Sabse pehla box <span class="b">Location</span> hoga. Usme by default <span class="f">United States</span> ya tumhara desh likha aa sakta hai.</p>
+      <div class="blk do"><div class="h">Ye karo</div>
+        <p>Box me type karo <span class="f">United States</span> aur suggestion me se select kar lo. Agar koi aur location pehle se hai toh uspe cross <span class="f">&times;</span> dabake hata do.</p>
+      </div>
+
+      <div class="note stop">
+        <b>Ab wo cheez jo 95% log miss kar dete hain</b>
+        <p><span class="b">Location</span> ke bilkul <strong>upar ya paas me ek chhota sa link</strong> hota hai. Uspe click karoge toh do option aayenge:</p>
+      </div>
+
+      <div class="screen">
+        <div class="screen-bar"><span class="mono" style="font-size:.72rem; color:var(--muted)">Location options</span></div>
+        <div class="screen-body">
+          <div class="box"><span class="lb">Default &mdash; galat</span>Recently or permanently in this location</div>
+          <div class="box on"><span class="lb">Ye chuno &mdash; sahi</span>Permanently in this location &nbsp;&#10003;</div>
+        </div>
+      </div>
+
+      <p><strong>Kyun?</strong> Pehla option unko bhi ginta hai jo America <em>ghoomne</em> gaye the. Matlab India ka banda jo pichle mahine America gaya tha, usko bhi hamara ad dikhega aur uska $12 kategga. Doosra option sirf unko dikhata hai jo <strong>waqai wahan rehte hain</strong>. Founder ne yahi maanga tha.</p>
+
+      <div class="blk"><div class="h">Location ke thodi neeche</div>
+        <div class="type">Profile language : English</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">5</span><div><h3>Job title daalna &mdash; kaunsi job wale log</h3></div></div>
+    <div class="step-in">
+      <p>Location ke neeche <span class="b">Audience attributes</span> milega. Uspe click karo &rarr; ek list khulegi &rarr; <span class="b">Job Experience</span> &rarr; <span class="b">Job Titles</span></p>
+      <p>Ek search box aayega. Ab neeche wali list me se <strong>ek-ek naam type karo</strong>, LinkedIn suggestion dikhayega, uspe click karke add karte jao. Haan, 19 baar karna padega. Music laga le.</p>
+
+      <div class="blk do"><div class="h">Campaign B ke liye ye 19 title daalo</div>
+        <div class="type">Salesforce Administrator
+Senior Salesforce Administrator
+Salesforce Business Analyst
+Salesforce Developer
+Salesforce Consultant
+Salesforce Architect
+CRM Manager
+CRM Administrator
+Director of Revenue Operations
+Revenue Operations Manager
+Director of Sales Operations
+Sales Operations Manager
+Business Systems Analyst
+Business Systems Manager
+Director of Business Systems
+Director of Information Technology
+IT Director
+IT Manager
+Chief Information Officer</div>
+      </div>
+
+      <div class="note warn">
+        <b>Agar koi title suggestion me na aaye</b>
+        <p>Chhod de, agla type kar. LinkedIn ke paas apni fixed list hai, usme jo nahi hai wo nahi daal sakte. 19 me se 15 bhi mil gaye toh kaam ho jaayega.</p>
+      </div>
+
+      <div class="note ok">
+        <b>Ye 19 title AND nahi, OR hain</b>
+        <p>Matlab: LinkedIn un logon ko dhoondhega jinka title <em>in 19 me se koi ek bhi</em> ho. Ye samajhna zaroori hai, agla step isi pe tika hai.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">6</span><div><h3>Industry aur company size &mdash; "Narrow" ka matlab</h3></div></div>
+    <div class="step-in">
+      <p>Ab audience ko aur chhota karna hai. Job title ke box ke <strong>neeche</strong> ek link hoga <span class="b">Narrow audience further</span> &mdash; uspe click karo. Ek naya box khulega jisme upar <span class="f">AND</span> likha aayega.</p>
+
+      <div class="screen">
+        <div class="screen-bar"><span class="mono" style="font-size:.72rem; color:var(--muted)">Audience &mdash; kaise kaam karta hai</span></div>
+        <div class="screen-body">
+          <div class="box"><span class="lb">Box 1 &mdash; Job Titles</span>Salesforce Admin <span class="point">OR</span> CRM Manager <span class="point">OR</span> IT Director ...</div>
+          <div style="text-align:center; font-family:'DM Mono',monospace; font-weight:500; color:var(--go); font-size:.8rem">AND &nbsp;(dono sach hone chahiye)</div>
+          <div class="box"><span class="lb">Box 2 &mdash; Industries</span>Manufacturing <span class="point">OR</span> Wholesale <span class="point">OR</span> Retail ...</div>
+          <div style="text-align:center; font-family:'DM Mono',monospace; font-weight:500; color:var(--go); font-size:.8rem">AND</div>
+          <div class="box"><span class="lb">Box 3 &mdash; Company Size</span>51-200 <span class="point">OR</span> 201-500 <span class="point">OR</span> ...</div>
+        </div>
+      </div>
+
+      <p class="caption">Ek box ke <strong>andar</strong> = OR (koi ek). Do box ke <strong>beech</strong> = AND (dono zaroori). Bas itna hi rule hai.</p>
+
+      <div class="blk do"><div class="h">Box 2 &mdash; Company Attributes &rarr; Company Industries</div>
+        <div class="type">Industrial Machinery Manufacturing
+Automation Machinery Manufacturing
+Medical Equipment Manufacturing
+Computers and Electronics Manufacturing
+Appliances, Electrical, and Electronics Manufacturing
+Motor Vehicle Parts Manufacturing
+Chemical Manufacturing
+Plastics Manufacturing
+Packaging and Containers Manufacturing
+Furniture and Home Furnishings Manufacturing
+Apparel Manufacturing
+Food and Beverage Manufacturing
+Pharmaceutical Manufacturing
+Wholesale
+Wholesale Import and Export
+Retail
+Online and Mail Order Retail
+Retail Apparel and Fashion
+Consumer Goods
+Transportation, Logistics, Supply Chain and Storage
+Medical Device</div>
+      </div>
+      <p class="caption">Ye sab wo companies hain jo asli me dabbe bhejti hain. Software company ko shipping app nahi chahiye.</p>
+
+      <div class="blk do"><div class="h">Phir se "Narrow audience further" &rarr; Box 3 &mdash; Company Size</div>
+        <div class="type">51-200 employees
+201-500 employees
+501-1,000 employees
+1,001-5,000 employees</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">7</span><div><h3>Exclude karo &mdash; kisko ad NAHI dikhana</h3></div></div>
+    <div class="step-in">
+      <p>Ab tak humne bataya kisko <em>dikhana</em> hai. Ab batayenge kisko <em>nahi</em> dikhana. Audience section me ek tab hoga <span class="b">Exclude</span> &mdash; uspe click karo.</p>
+
+      <div class="note stop">
+        <b>Ye tab badalna sabse zaroori hai</b>
+        <p>Agar galti se <span class="f">Include</span> tab me hi ye sab daal diya, toh ad <em>sirf</em> unhi logon ko jaayega jinko tum rokna chahte the. Poora ulta. Add karne se pehle check kar le ki tum <span class="f">Exclude</span> tab me ho.</p>
+      </div>
+
+      <div class="blk do"><div class="h">1. Purane customers (Part 4 wali list)</div>
+        <p><span class="b">Exclude</span> &rarr; <span class="b">Company</span> &rarr; <span class="b">Company list</span> &rarr; usme se <span class="f">EXCLUDE - Existing Customers and Partners</span> select karo</p>
+        <p class="caption">Agar abhi bhi &ldquo;Processing&rdquo; dikh raha hai toh ye step chhod do, campaign chalu ho jaane ke baad add kar dena. Ruko mat.</p>
+      </div>
+
+      <div class="blk do"><div class="h">2. Ye industries hata do</div>
+        <div class="type">Staffing and Recruiting
+IT Services and IT Consulting
+Business Consulting and Services
+Advertising Services
+Higher Education
+Government Administration
+Non-profit Organizations</div>
+        <p class="caption">Ye log curiosity me click karte hain aur kabhi kharidte nahi. Har click $12 ka.</p>
+      </div>
+
+      <div class="blk do"><div class="h">3. Junior log hata do</div>
+        <p><span class="b">Job Seniority</span> me se <span class="f">Entry</span>, <span class="f">Training</span> aur <span class="f">Unpaid</span> exclude karo.</p>
+        <p class="caption">Student ka LinkedIn title bhi &ldquo;Salesforce Administrator&rdquo; ho sakta hai, par uske paas kharidne ka paisa nahi hai.</p>
+      </div>
+
+      <div class="blk do"><div class="h">4. Apni company hata do</div>
+        <p><span class="b">Company Names</span> me <span class="f">Astonous</span> exclude karo &mdash; taaki apni hi team ke click me paisa na jaye.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">8</span><div><h3>Do switch band karo &mdash; ye dono default me chalu hote hain</h3></div></div>
+    <div class="step-in">
+      <p>Audience section me sabse neeche scroll karo. Do checkbox milenge, dono pe tick laga hoga. <strong>Dono ka tick hata do.</strong></p>
+
+      <div class="screen">
+        <div class="screen-body">
+          <div class="box on"><span class="lb">Tick hatao</span>&#9744; &nbsp;Enable Audience Expansion</div>
+          <div class="box on"><span class="lb">Tick hatao</span>&#9744; &nbsp;LinkedIn Audience Network</div>
+        </div>
+      </div>
+
+      <ul class="bare" style="margin-top:4px">
+        <li><span class="n">1</span><span><strong>Audience Expansion</strong> &mdash; iska matlab hai LinkedIn apni marzi se aur log jod dega jo &ldquo;milte julte&rdquo; hain. Matlab tumne 45 minute lagake jo targeting ki, LinkedIn usko chupke se tod dega. Band karo.</span></li>
+        <li><span class="n">2</span><span><strong>Audience Network</strong> &mdash; iska matlab tumhara ad doosri apps aur mobile games me dikhega. Wahan click sasta milta hai par lead bilkul nahi aati. Band karo.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">9</span><div><h3>Number check karo &mdash; audience na bahut chhoti, na bahut badi</h3></div></div>
+    <div class="step-in">
+      <p>Screen ke <strong>dayin taraf (right side)</strong> ek panel hoga jisme likha hoga <span class="b">Forecasted results</span>. Usme ek number dikh raha hoga &mdash; <span class="f">Target audience size</span>.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Number</th><th>Matlab</th><th>Kya karo</th></tr></thead>
+          <tbody>
+            <tr><td class="num">50,000 se kam</td><td>Audience bahut chhoti hai. LinkedIn ad dikha hi nahi paayega aur click mehnga ho jaayega.</td><td>Industry wala box (Box 2) poora hata do. Number badh jaayega.</td></tr>
+            <tr><td class="num">50,000 &ndash; 300,000</td><td><strong>Bilkul sahi.</strong></td><td>Aage badho.</td></tr>
+            <tr><td class="num">300,000 se zyada</td><td>Bahut faili hui hai, paisa idhar udhar jaayega.</td><td>Ek aur &ldquo;Narrow&rdquo; box add karke Member Skills me <span class="f">Salesforce.com</span> daal do.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok"><b>Ye audience save kar lena</b><p>Audience panel me upar <span class="b">Save</span> ya <span class="b">Save as template</span> ka option hoga. Daba de. Campaign A banate waqt ye kaam aayega.</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">10</span><div><h3>Ad ka format</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Select karo</div>
+        <div class="type">Ad format : Single image ad</div>
+      </div>
+      <p class="caption">Matlab ek photo wala simple ad. Sabse aasan aur B2B me sabse achha chalta hai.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">11</span><div><h3>Budget aur bid</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Ye bharo (Campaign B ke liye)</div>
+        <div class="type">Daily budget      : 30
+Start date        : kal
+End date          : 30 din baad
+Optimization goal : Lead
+Bid strategy      : Manual bidding
+Bid amount        : LinkedIn jo range dikhaye, uska SABSE CHHOTA number</div>
+      </div>
+
+      <p><strong>Bid ka matlab kya hai?</strong> Ek click ke liye tum maximum kitna dene ko taiyaar ho. LinkedIn tumhe ek suggestion dikhayega jaise <span class="f">$14.00 &ndash; $22.00</span>. Usme se sabse chhota &mdash; yaani <span class="f">14</span> &mdash; daal do.</p>
+
+      <div class="note stop">
+        <b><span class="f">Maximum delivery</span> mat chunna</b>
+        <p>Ye automatic wala option hai. Ye tumhara pura din ka budget dopahar tak kharch kar dega, chahe click ka rate kitna bhi mehnga ho. Beginner ke liye <span class="f">Manual bidding</span> hi safe hai &mdash; tum control me rehte ho.</p>
+      </div>
+
+      <div class="note warn">
+        <b>Par ek risk hai &mdash; aur uska ilaaj</b>
+        <p>Bid bahut kam rakhi toh ad kisi ko dikhega hi nahi. Isliye <strong>launch ke 2 din baad</strong> check karna: agar $30 me se $15 se kam kharch hua hai, toh bid 15% badha do (jaise 14 &rarr; 16). Phir 2 din baad dobara check. Aisa tab tak karo jab tak paisa poora kharch hone lage. <strong>Ek baar me 15% se zyada mat badhana.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 6 ============ -->
+<div class="part" id="p6">
+  <span class="tag">Part 6</span>
+  <h2>Form banana</h2>
+  <span class="time">15 minute &middot; Yahi se lead aayegi</span>
+</div>
+
+<div class="stack">
+  <p class="prose">Ye wo chhota form hai jo click karne ke baad LinkedIn ke andar hi khulta hai. Isi ko bharne wala banda hamari <strong>lead</strong> hai. Isko ek baar banao, teeno ad me same use hoga.</p>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">1</span><div><h3>Form banane ka option dhoondho</h3></div></div>
+    <div class="step-in">
+      <p>Usi campaign wali screen pe neeche scroll karo. <span class="b">Lead gen form</span> naam ka section milega. Usme <span class="b">Create form</span> daba do.</p>
+      <p class="caption">Nahi mil raha? Iska matlab Part 5 Step 3 me objective galat chun liya hai. Wapas jaake <span class="f">Lead generation</span> select karo.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">2</span><div><h3>Pehli screen &mdash; offer</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Ye copy karke paste karo</div>
+        <div class="type">Form name (sirf tumhare liye, kisi ko nahi dikhega):
+US | Astonous Ship | Demo Request | v1
+
+Headline (60 character se kam):
+See Astonous Ship on your own Salesforce org
+
+Details (160 character se kam):
+15 minutes, your carriers, your objects. We will show live rate comparison, label printing and automatic tracking -- then send you the recording.
+
+Privacy policy URL:
+https://astonous.com/privacy-policy
+
+Privacy policy text:
+By submitting, you agree that Astonous may contact you about Astonous Ship. We do not share your details with anyone else.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">3</span><div><h3>Doosri screen &mdash; kya kya poochna hai</h3></div></div>
+    <div class="step-in">
+      <p>Yahan LinkedIn poochta hai ki form me kaunse field rakhne hain. Ek lambi list dikhegi. <strong>Sirf ye 5 pe tick karo:</strong></p>
+      <div class="blk do"><div class="h">Contact info me se</div>
+        <div class="type">[x] First name
+[x] Last name
+[x] Email             (work email aayega)
+[x] Job title
+[x] Company name
+
+[ ] Phone number      <-- ISKO TICK MAT KARNA</div>
+      </div>
+
+      <div class="note warn">
+        <b>Phone number kyun nahi?</b>
+        <p>Baaki saare field LinkedIn profile se <strong>apne aap bhar jaate hain</strong> &mdash; banda sirf Submit dabata hai. Par phone number LinkedIn ke paas nahi hota, isliye usko haath se type karna padta hai. Mobile pe log wahin chhod ke bhaag jaate hain. Number baad me email pe maang lenge.</p>
+      </div>
+
+      <p style="margin-top:6px">Thoda neeche <span class="b">Custom questions</span> milega. Do sawaal add karo &mdash; type <span class="f">Multiple choice</span>:</p>
+      <div class="blk do"><div class="h">Sawaal 1</div>
+        <div class="type">Roughly how many shipments do you create per month?
+  Under 100
+  100 - 500
+  500 - 2,000
+  2,000+</div>
+      </div>
+      <div class="blk do"><div class="h">Sawaal 2</div>
+        <div class="type">Which carriers do you use most?
+  FedEx
+  UPS
+  USPS
+  DHL
+  LTL / freight
+  A mix of several</div>
+      </div>
+      <p class="caption">Sirf do sawaal, isse zyada nahi. Har extra sawaal pe log form chhod dete hain. In do se salesperson ko pata chal jaata hai ki kisko pehle call karna hai.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">4</span><div><h3>Teesri screen &mdash; thank you</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Ye bharo</div>
+        <div class="type">Confirmation message:
+Thanks -- we have got it. Someone from the Astonous team will email you within one business day to book a time. In the meantime, here is a two-minute look at the app.
+
+Call to action button:
+Watch the demo
+
+Landing page URL:
+https://astonous.com/</div>
+      </div>
+      <p><span class="b">Save</span> daba do. Form ban gaya. Ab ye har ad me use ho sakta hai.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">5</span><div><h3>Lead tumhare paas kaise aayegi &mdash; ye bhool mat jaana</h3></div></div>
+    <div class="step-in">
+      <div class="note stop">
+        <b>Lead apne aap email pe nahi aati</b>
+        <p>Wo LinkedIn ke andar pade rehte hain jab tak koi jaake nikale na. Aur 90 din baad delete ho jaate hain. Isliye ye setting abhi karo.</p>
+      </div>
+      <div class="blk do"><div class="h">Notification chalu karo</div>
+        <p>Form banate waqt (ya baad me <span class="b">Assets</span> &rarr; <span class="b">Lead gen forms</span> se) <span class="b">Lead notifications</span> dhoondho aur usme apna email daal do. Founder ka email bhi daal dena. Ab har lead pe dono ko mail aa jaayega.</p>
+      </div>
+      <div class="blk"><div class="h">Lead download karne ka raasta (roz subah)</div>
+        <p><span class="b">Analyze</span> &rarr; <span class="b">Lead gen forms</span> &rarr; apna form select karo &rarr; <span class="b">Download leads</span> &mdash; Excel file mil jaayegi.</p>
+      </div>
+      <div class="note ok">
+        <b>Sabse important cheez is poori guide me</b>
+        <p>Lead aane ke <strong>1 ghante ke andar</strong> reply chala jaana chahiye. 1 ghante me reply karne pe demo milne ke chance kai guna zyada hote hain, agle din reply karne se lead thandi pad jaati hai. Founder se abhi tay kar le: <em>&ldquo;lead aane pe reply kaun karega?&rdquo;</em> 10 lead aa gayi aur kisi ne call hi nahi ki &mdash; toh poora paisa barbaad.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 7 ============ -->
+<div class="part" id="p7">
+  <span class="tag">Part 7</span>
+  <h2>Teen ad banana</h2>
+  <span class="time">30 minute</span>
+</div>
+
+<div class="stack">
+  <div class="note ok">
+    <b>Teen ad kyun, ek kyun nahi?</b>
+    <p>Kyunki abhi humein pata hi nahi hai ki logon ko kaunsi baat pasand aayegi. Teen alag baatein likhke chalate hain, 10 din me LinkedIn khud bata dega kaunsa chal raha hai. Phir bekaar wale band kar denge. Ye guessing se hazaar guna sasta padta hai.</p>
+    <p><strong>Teeno me photo aur form same, sirf likha hua text alag.</strong> Tabhi comparison ka matlab banega.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">1</span><div><h3>Pehla ad banao</h3></div></div>
+    <div class="step-in">
+      <div class="blk do"><div class="h">Raasta</div>
+        <p>Campaign wali screen pe <span class="b">Create new ad</span> &rarr; naam do: <span class="f">Ad A - Tab switching</span></p>
+      </div>
+      <p>Ab teen dibbe dikhenge jinme text bharna hai. Neeche se copy karke paste kar do &mdash; ek ek shabd waise ka waise.</p>
+
+      <div class="blk"><div class="h">Introductory text &mdash; upar wala bada text</div>
+        <div class="type">Your ops team opens Salesforce. Then FedEx.com. Then UPS.com. Then types the tracking number back into Salesforce by hand.
+
+Astonous Ship puts all of it on the record itself. Compare FedEx, UPS, USPS and DHL rates side by side, print the label, and let tracking update itself every hour -- on the Order, the Case, the Account, any object you already use.
+
+100% Salesforce-native. No middleware, no second login, no copy-paste.
+
+4.98 stars from 66 AppExchange reviews. Book a 15-minute demo on your own org.</div>
+      </div>
+      <div class="blk"><div class="h">Headline &mdash; photo ke neeche mota likha aayega</div>
+        <div class="type">Print carrier labels without leaving Salesforce</div>
+      </div>
+      <div class="blk"><div class="h">Description</div>
+        <div class="type">Native multi-carrier shipping for Sales Cloud, Service Cloud and Order Management.</div>
+      </div>
+      <div class="blk do"><div class="h">Baaki settings</div>
+        <div class="type">Image        : founder wali image upload karo
+Destination  : Lead gen form  (jo Part 6 me banaya)
+Call to action : Request Demo</div>
+      </div>
+      <p><span class="b">Save ad</span> daba do.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">2</span><div><h3>Doosra ad &mdash; paise wali baat</h3></div></div>
+    <div class="step-in">
+      <p>Wahi process. Naam: <span class="f">Ad B - Money angle</span>. Photo bhi wahi rakh de abhi ke liye.</p>
+      <div class="blk"><div class="h">Introductory text</div>
+        <div class="type">Your reps pick the first carrier in the list. Nobody rate-shops. That is real money walking out of the warehouse every single day.
+
+Astonous Ship shows FedEx, UPS, USPS and DHL rates side by side -- before the label prints -- on any Salesforce object. 20+ carriers configured on day one, plus LTL freight through XPO, RoadRunner and Southeastern Freight Lines.
+
+Because it is 100% native, every shipment cost sits next to the account that caused it. Which means you can finally report on it.
+
+See it running on your own org. 15 minutes.</div>
+      </div>
+      <div class="blk"><div class="h">Headline</div>
+        <div class="type">Compare every carrier rate before you print the label</div>
+      </div>
+      <div class="blk"><div class="h">Description</div>
+        <div class="type">FedEx, UPS, USPS, DHL and LTL freight, quoted inside Salesforce.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">3</span><div><h3>Teesra ad &mdash; rating wali baat</h3></div></div>
+    <div class="step-in">
+      <p>Naam: <span class="f">Ad C - Proof angle</span></p>
+      <div class="blk"><div class="h">Introductory text</div>
+        <div class="type">66 reviews. 4.98 out of 5. 100+ companies now shipping from inside Salesforce.
+
+Astonous Ship is a 100% native app -- labels, rate quotes, pickups, returns and hourly tracking updates all live on your Salesforce records. Nothing syncs, because nothing has to.
+
+Works with Sales Cloud, Service Cloud and Salesforce Order Management. Agentforce-ready.
+
+Book a 15-minute demo and we will run it on your own org, with your own carriers.</div>
+      </div>
+      <div class="blk"><div class="h">Headline</div>
+        <div class="type">The highest-rated shipping app on the AppExchange</div>
+      </div>
+      <div class="blk"><div class="h">Description</div>
+        <div class="type">4.98 stars, 66 reviews, 100+ subscribers. Native Salesforce shipping.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">4</span><div><h3>Mobile pe check karo</h3></div></div>
+    <div class="step-in">
+      <p>Screen ke dayin taraf ek <strong>preview</strong> dikhta hai &mdash; ad asli me kaisa lagega. Uske upar <span class="f">Desktop</span> / <span class="f">Mobile</span> ka option hota hai. <span class="b">Mobile</span> pe click karo.</p>
+      <div class="blk do"><div class="h">Ye do cheez check karo</div>
+        <div class="type">1. Pehli line poori dikh rahi hai ya "see more" me chhup gayi?
+   (pehli line dikhni CHAHIYE)
+
+2. Photo ka bada headline padha ja raha hai chhoti screen pe?</div>
+      </div>
+      <p class="caption">Zyadatar log phone pe hi dekhenge, isliye mobile preview hi asli test hai.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 8 ============ -->
+<div class="part" id="p8">
+  <span class="tag">Part 8</span>
+  <h2>Doosra campaign aur launch</h2>
+  <span class="time">15 minute</span>
+</div>
+
+<div class="stack">
+  <div class="step">
+    <div class="step-top"><span class="step-n">1</span><div><h3>Campaign A banao &mdash; copy karke</h3></div></div>
+    <div class="step-in">
+      <p>Ab poora kaam dobara nahi karna. Bas copy karni hai.</p>
+      <div class="blk do"><div class="h">Raasta</div>
+        <p>Campaign ki list me jao &rarr; Campaign B ke aage wale <strong>checkbox pe tick</strong> karo &rarr; upar <span class="b">Duplicate</span> button aayega &rarr; daba do.</p>
+      </div>
+      <p>Copy ban gayi. Ab usme sirf <strong>teen cheez</strong> badalni hain:</p>
+      <div class="blk do"><div class="h">1. Naam badlo</div>
+        <div class="type">US | Ops + Fulfillment | LGF | Aug</div>
+      </div>
+      <div class="blk do"><div class="h">2. Daily budget badlo</div>
+        <div class="type">30  ->  25</div>
+      </div>
+      <div class="blk do"><div class="h">3. Job titles poore hatao, ye 19 daalo</div>
+        <div class="type">Chief Operating Officer
+Vice President of Operations
+Director of Operations
+Head of Operations
+Operations Manager
+Director of Fulfillment
+Fulfillment Manager
+Shipping Manager
+Logistics Manager
+Director of Logistics
+Vice President of Supply Chain
+Director of Supply Chain
+Supply Chain Manager
+Distribution Manager
+Warehouse Manager
+Director of Customer Service
+Customer Service Manager
+Director of Customer Experience
+Order Management Specialist</div>
+      </div>
+      <p class="caption">Industry, company size, exclude list, form aur teeno ad &mdash; sab apne aap copy ho gaye. Unko haath mat lagana.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">2</span><div><h3>Launch se pehle 12 cheez check karo</h3></div></div>
+    <div class="step-in">
+      <p>Ek ek karke padho aur screen pe jaake confirm karo. Har ek galti kisi na kisi ke paise kha chuki hai.</p>
+      <div class="g2">
+        <div class="card-2">
+          <h4>Targeting</h4>
+          <ul style="font-size:.92rem">
+            <li>Location = United States</li>
+            <li>Aur wo <span class="f">Permanently in this location</span> pe set hai</li>
+            <li>Audience Expansion ka tick <strong>hata</strong> hua hai</li>
+            <li>Audience Network ka tick <strong>hata</strong> hua hai</li>
+            <li>Customer list <span class="f">Exclude</span> me hai, Include me nahi</li>
+            <li>Audience size 50,000 se 300,000 ke beech hai</li>
+          </ul>
+        </div>
+        <div class="card-2">
+          <h4>Paisa aur setup</h4>
+          <ul style="font-size:.92rem">
+            <li>Campaign group me <strong>end date</strong> daali hai</li>
+            <li>Objective <span class="f">Lead generation</span> hai</li>
+            <li>Bid <span class="f">Manual</span> hai, sabse chhote number pe</li>
+            <li>Lead notification me tumhara email hai</li>
+            <li>Privacy policy link khud khol ke check kiya</li>
+            <li>Lead ka reply kaun karega &mdash; naam se tay hai</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-top"><span class="step-n">3</span><div><h3>Launch daba do</h3></div></div>
+    <div class="step-in">
+      <p>Upar dayin taraf <span class="b">Launch campaign</span> ka button hoga. Daba do. Bas, ho gaya.</p>
+      <div class="note warn">
+        <b>Ab kya hoga</b>
+        <p>LinkedIn pehle ad ko check karega (review). Status <span class="f">In review</span> dikhega. Ye 4 se 24 ghante leta hai. Uske baad <span class="f">Active</span> ho jaayega aur ad chalna shuru. <strong>Isse pehle kuch nahi dikhega &mdash; ghabrana nahi.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 9 ============ -->
+<div class="part" id="p9">
+  <span class="tag">Part 9</span>
+  <h2>Launch ke baad kya karna hai</h2>
+  <span class="time">Roz 5 minute</span>
+</div>
+
+<div class="stack">
+  <div class="note stop">
+    <b>Pehle 5 din kuch mat chhedna</b>
+    <p>Ye sabse mushkil kaam hai aur sabse zaroori bhi. Shuru me numbers bahut kharab dikhte hain &mdash; lagta hai sab barbaad ho gaya. Aisa har campaign me hota hai. LinkedIn ko 4-5 din lagte hain ye samajhne me ki kaun click karta hai. <strong>Beech me koi setting badli, toh LinkedIn phir se zero se seekhna shuru kar dega</strong> aur wahi ho jaayega jiska dar tha. Bas ye dekh le ki paisa kharch ho raha hai aur ad <span class="f">Active</span> hai. Phir tab band kar de.</p>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom:14px">Calendar &mdash; kis din kya dekhna, kya karna</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Din</th><th>Kya dekhna</th><th>Agar aisa ho</th><th>Toh ye karo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Din 2</strong></td><td>Kitna paisa kharch hua</td><td>Aadhe se kam kharch hua</td><td>Bid 15% badha do. Aur kuch mat chhuo.</td></tr>
+          <tr><td><strong>Din 6</strong></td><td>CTR</td><td>0.30% se kam</td><td>Text pasand nahi aa raha. <strong>Chautha</strong> ad banao. Purane edit mat karo.</td></tr>
+          <tr><td><strong>Din 6</strong></td><td>Form completion</td><td>Click aa rahe par lead nahi</td><td>Form lamba hai. Doosra sawaal hata do.</td></tr>
+          <tr><td><strong>Din 10</strong></td><td>Teeno ad ka CTR</td><td>Ek ad saaf saaf sabse kharab</td><td>Us ek ko pause kar do. Do se bhi kaam chalega.</td></tr>
+          <tr><td><strong>Din 14</strong></td><td>Dono campaign ka cost per lead</td><td>Ek campaign kaafi sasta</td><td>Mehnge wale ka 20% budget saste wale me daal do.</td></tr>
+          <tr><td><strong>Din 21</strong></td><td><span class="f">Demographics</span> tab</td><td>Kisi job title pe paisa gaya par lead zero</td><td>Us title ko Exclude me daal do. Yahan sabse bada faayda milta hai.</td></tr>
+          <tr><td><strong>Din 28</strong></td><td>Sab kuch</td><td>&mdash;</td><td>Founder ko report bhejo, agle mahine ka faisla lo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Numbers kahan dikhte hain</h3>
+    <p><span class="b">Analyze</span> &rarr; <span class="b">Campaign performance</span>. Phir dayin taraf <span class="b">Columns</span> naam ka button dabao aur usme se <span class="f">Lead generation</span> chuno. Ab ek hi jagah lead, cost per lead aur completion rate dikh jaayega.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Number</th><th>Matlab</th><th class="num">Bura</th><th class="num">Theek</th><th class="num">Badhiya</th></tr></thead>
+        <tbody>
+          <tr><td>CTR</td><td>100 logon me se kitne ne click kiya</td><td class="num">0.30% se kam</td><td class="num">0.40%</td><td class="num">0.60% se zyada</td></tr>
+          <tr><td>CPC</td><td>Ek click ka daam</td><td class="num">$18 se zyada</td><td class="num">$12&ndash;14</td><td class="num">$10 se kam</td></tr>
+          <tr><td>Leads</td><td>Kitne logon ne form bhara</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">30 din me 10+</td></tr>
+          <tr><td>Cost per lead</td><td>Ek lead ka daam</td><td class="num">$180 se zyada</td><td class="num">$95&ndash;130</td><td class="num">$80 se kam</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card-2">
+    <h4>Agar din 14 tak 4 se kam lead aayi hain</h4>
+    <p style="font-size:.94rem">Ghabrana nahi. Ye 5 cheez isi order me check karna &mdash; jo pehle mile wahi problem hai:</p>
+    <ol style="font-size:.94rem">
+      <li>Ad ka status <span class="f">Active</span> hai ya <span class="f">Rejected</span>? Reject hone pe LinkedIn shor nahi machata, khud dekhna padta hai.</li>
+      <li>Paisa kharch ho raha hai? Nahi &rarr; bid kam hai, 15% badhao.</li>
+      <li>CTR 0.30% se kam? &rarr; text ki problem hai, naya ad banao.</li>
+      <li>CTR theek par lead nahi? &rarr; form ki problem hai, sawaal hatao.</li>
+      <li>Audience size 50,000 se neeche gir gayi? &rarr; industry wala box hata do.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============ PART 10 ============ -->
+<div class="part" id="p10">
+  <span class="tag">Part 10</span>
+  <h2>Founder ko kya bolna hai</h2>
+  <span class="time">Har Monday, 2 minute</span>
+</div>
+
+<div class="stack">
+  <div class="g2">
+    <div class="card">
+      <h3>Har hafte ka update</h3>
+      <p style="font-size:.93rem">Bas ye 6 line bhej dena. Dashboard, screenshot, presentation &mdash; kuch nahi chahiye.</p>
+      <div class="type">Astonous Ship - LinkedIn, week [N]
+
+Kharch     : $[  ] / $1,650
+Leads      : [  ]  (target 30 din me 10+)
+Per lead   : $[  ]  (target $130 se kam)
+Best ad    : Ad [ ]
+Is hafte badla : [ek line]
+Agle hafte dekhunga : [ek line]</div>
+      <div class="note warn" style="margin-top:4px"><b>Bura hafta ho tab bhi bhejna</b><p>Jis founder ko kuch nahi bataya jaata, wo sabse bura sochta hai. Jisko sach pehle pata chal jaata hai, wo shaant rehta hai.</p></div>
+    </div>
+
+    <div class="card">
+      <h3>Agar poochein &ldquo;itna mehnga kyun?&rdquo;</h3>
+      <p style="font-size:.93rem">Bachav mat karna, seedha hisaab dena. Ye bol dena:</p>
+      <div class="type">"Sir, America ke ek operations director ka
+ek click $12 ka padta hai, kyunki hum paisa
+de hi isliye rahe hain ki baaki sab log
+chhoot jayein.
+
+Ek lead $95 ki padegi. 10 lead = lagbhag $950.
+
+Astonous Ship saal ka $2,400 ka hai.
+Agar 5 lead me se 1 bhi customer ban gaya,
+toh $475 kharch karke $2,400 kamaye.
+
+Sasta platform sasta click deta hai, par
+ye wale log wahan milte hi nahi."</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Agar poochein &ldquo;aage kya?&rdquo;</h3>
+    <p class="prose">Ye bolna: <em>&ldquo;Pehle mahine me sirf lead nahi, jaankari bhi mili hai &mdash; kaunsa message chala, kaunse job title ne form bhara, kis industry me paisa barbaad hua. Doosre mahine me wahi budget lagega par bekaar wale hisse band ho chuke honge, isliye per lead kharcha aam taur pe 20&ndash;35% kam ho jaata hai.&rdquo;</em></p>
+  </div>
+</div>
+
+<!-- ============ PART 11 ============ -->
+<div class="part" id="p11">
+  <span class="tag">Part 11</span>
+  <h2>Kuch galat ho jaye toh</h2>
+  <span class="time">Zaroorat pade tab padhna</span>
+</div>
+
+<div class="stack">
+  <div class="g2">
+    <div class="card-2"><h4>&ldquo;Ad rejected&rdquo; dikha raha hai</h4><p style="font-size:.93rem">Ad pe click karke reason padho. Aksar image me kuch problem hoti hai ya text me koi claim. Theek karke dobara submit karo &mdash; dobara review hoga.</p></div>
+    <div class="card-2"><h4>Do din ho gaye, kuch kharch hi nahi hua</h4><p style="font-size:.93rem">Ya toh ad abhi <span class="f">In review</span> hai, ya bid bahut kam hai. Status check karo, phir bid 15% badhao.</p></div>
+    <div class="card-2"><h4>Company page select hi nahi ho raha</h4><p style="font-size:.93rem">Tumhare paas admin access nahi hai. Part 1 wala message founder ko bhejo.</p></div>
+    <div class="card-2"><h4>Audience size 20,000 dikha raha hai</h4><p style="font-size:.93rem">Bahut zyada filter laga diye. Industry wala box poora hata do. Phir bhi kam ho toh company size me <span class="f">11-50</span> bhi add kar do.</p></div>
+    <div class="card-2"><h4>Customer list &ldquo;Too small&rdquo; bol rahi hai</h4><p style="font-size:.93rem">300 companies nahi hui. Part 4 step 3 padho &mdash; churned customers, competitors, partners bhi daalo. Phir bhi na ho toh Salesforce wala safety net laga do.</p></div>
+    <div class="card-2"><h4>Form save nahi ho raha</h4><p style="font-size:.93rem">Privacy policy URL missing ya galat hai. Poora link chahiye, <span class="f">https://</span> ke saath.</p></div>
+    <div class="card-2"><h4>Lead aa gayi par Excel me nahi dikh rahi</h4><p style="font-size:.93rem"><span class="b">Analyze</span> &rarr; <span class="b">Lead gen forms</span> &rarr; form select &rarr; <span class="b">Download leads</span>. Upar date range poora mahina set karna.</p></div>
+    <div class="card-2"><h4>Galti se kuch badal diya</h4><p style="font-size:.93rem">Ghabrana nahi &mdash; paisa waapas nahi jaata par nuksan bhi bada nahi hota. Setting wapas sahi karo aur 3-4 din LinkedIn ko dobara settle hone do.</p></div>
+  </div>
+
+  <div class="note ok">
+    <b>Aakhri baat</b>
+    <p>Pehla campaign perfect nahi hota &mdash; kisi ka nahi hota. Kaam sirf itna hai ki launch ho jaaye, roz 5 minute dekha jaaye, aur calendar ke hisaab se chhote chhote badlaav kiye jaayein. Isse jyaada koi expert bhi nahi karta.</p>
+  </div>
+</div>
+
+<footer>
+  <p><strong>Astonous Ship &mdash; LinkedIn ad guide (beginner version).</strong></p>
+  <p>Sabhi kharche ke number anumaan hain, guarantee nahi. 7 din baad asli data se check karna aur us hisaab se plan badalna &mdash; target nahi.</p>
+</footer>
+
+</div>
