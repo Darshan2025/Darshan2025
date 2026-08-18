@@ -1,0 +1,949 @@
+<title>Astonous Ship Launch Runbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --ground:#F4F6FB; --surface:#FFFFFF; --surface-2:#EAEEF8; --raise:#FFFFFF;
+  --ink:#0E1330; --ink-2:#39406B; --muted:#6B7396; --line:#D7DDEE; --line-2:#C3CBE4;
+  --accent:#1B47F0; --accent-2:#7A35E0; --accent-soft:#E4E9FF;
+  --ok:#0B7A55; --ok-soft:#DFF3EA; --warn:#8F5400; --warn-soft:#FBEEDA; --stop:#AE2618; --stop-soft:#FBE4E1;
+  --on-accent:#FFFFFF;
+  --shadow:0 1px 2px rgba(14,19,48,.05), 0 8px 24px -12px rgba(14,19,48,.18);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#080B1A; --surface:#111630; --surface-2:#191F3E; --raise:#161C39;
+    --ink:#EDF0FA; --ink-2:#B7BFDD; --muted:#828BB2; --line:#242B4E; --line-2:#333B63;
+    --accent:#7B95FF; --accent-2:#B187FF; --accent-soft:#1B2350;
+    --ok:#46CE9A; --ok-soft:#0F3128; --warn:#E5A94F; --warn-soft:#33270F; --stop:#FF8072; --stop-soft:#3A1A18;
+    --on-accent:#080B1A;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#080B1A; --surface:#111630; --surface-2:#191F3E; --raise:#161C39;
+  --ink:#EDF0FA; --ink-2:#B7BFDD; --muted:#828BB2; --line:#242B4E; --line-2:#333B63;
+  --accent:#7B95FF; --accent-2:#B187FF; --accent-soft:#1B2350;
+  --ok:#46CE9A; --ok-soft:#0F3128; --warn:#E5A94F; --warn-soft:#33270F; --stop:#FF8072; --stop-soft:#3A1A18;
+  --on-accent:#080B1A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size:16px; line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:1080px; margin:0 auto; padding:0 24px 120px}
+.prose{max-width:68ch}
+
+h1,h2,h3,h4{font-family:"Archivo", ui-sans-serif, system-ui, sans-serif; text-wrap:balance; margin:0; line-height:1.14; letter-spacing:-.018em}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem); font-weight:800}
+h2{font-size:clamp(1.5rem,3vw,2.05rem); font-weight:700}
+h3{font-size:1.16rem; font-weight:700; letter-spacing:-.008em}
+h4{font-size:.95rem; font-weight:700; letter-spacing:.01em}
+p{margin:0}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+.eyebrow{
+  font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.7rem; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+
+/* ---------- masthead ---------- */
+.mast{
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(168deg, var(--accent-soft) 0%, var(--ground) 62%);
+}
+.mast-in{max-width:1080px; margin:0 auto; padding:56px 24px 44px; display:flex; flex-direction:column; gap:26px}
+.mast-top{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between}
+.wordmark{display:flex; align-items:baseline; gap:8px; font-family:"Archivo",sans-serif; font-weight:800; font-size:1.05rem; letter-spacing:-.02em}
+.wordmark span{color:var(--accent-2); font-weight:600; font-size:.8rem; letter-spacing:.02em}
+.mast h1{max-width:19ch}
+.dek{font-size:1.08rem; color:var(--ink-2); max-width:62ch}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-top:6px}
+.stat{background:var(--surface); padding:16px 18px; display:flex; flex-direction:column; gap:3px}
+.stat b{font-family:"Archivo",sans-serif; font-size:1.6rem; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.stat small{font-size:.76rem; color:var(--muted); letter-spacing:.02em}
+
+/* ---------- sections ---------- */
+section{padding-top:64px; scroll-margin-top:20px}
+.sec-head{display:flex; flex-direction:column; gap:10px; margin-bottom:26px; padding-bottom:16px; border-bottom:2px solid var(--ink)}
+.sec-head .row{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap}
+.sec-num{font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:500; color:var(--accent); letter-spacing:.1em}
+
+.stack{display:flex; flex-direction:column; gap:18px}
+.stack-lg{display:flex; flex-direction:column; gap:30px}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; box-shadow:var(--shadow)}
+.card-flat{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:18px 20px; display:flex; flex-direction:column; gap:10px}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
+
+.chip{display:inline-flex; align-items:center; gap:6px; font-family:"IBM Plex Mono",monospace; font-size:.68rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; padding:4px 9px; border-radius:5px; background:var(--accent-soft); color:var(--accent); border:1px solid transparent; white-space:nowrap}
+.chip-ok{background:var(--ok-soft); color:var(--ok)}
+.chip-warn{background:var(--warn-soft); color:var(--warn)}
+.chip-stop{background:var(--stop-soft); color:var(--stop)}
+.chip-plain{background:var(--surface-2); color:var(--muted)}
+
+/* ---------- field: copy-paste value ---------- */
+.field{display:flex; flex-direction:column; gap:6px}
+.field > .lbl{font-family:"IBM Plex Mono",monospace; font-size:.7rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.field > .lbl em{font-style:normal; color:var(--accent-2); letter-spacing:.04em; text-transform:none; font-size:.74rem}
+.val{
+  background:var(--raise); border:1px solid var(--line-2); border-left:3px solid var(--accent);
+  border-radius:0 8px 8px 0; padding:12px 14px;
+  font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.84rem; line-height:1.65;
+  white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink);
+}
+.val.tight{white-space:pre-wrap}
+.copybar{display:flex; justify-content:flex-end; margin-top:-4px}
+.copy{
+  font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
+  background:none; border:1px solid var(--line-2); color:var(--muted); border-radius:5px;
+  padding:3px 9px; cursor:pointer; transition:color .15s, border-color .15s;
+}
+.copy:hover{color:var(--accent); border-color:var(--accent)}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:520px; font-size:.88rem}
+th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+thead th{background:var(--surface-2); font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:500; white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; font-family:"IBM Plex Mono",monospace}
+tbody tr.hi td{background:var(--accent-soft)}
+
+/* ---------- steps ---------- */
+.steps{display:flex; flex-direction:column; gap:0; border-left:2px solid var(--line); margin-left:9px}
+.step{position:relative; padding:0 0 30px 30px; display:flex; flex-direction:column; gap:12px}
+.step:last-child{padding-bottom:4px}
+.step::before{
+  content:attr(data-n); position:absolute; left:-11px; top:1px; width:20px; height:20px; border-radius:50%;
+  background:var(--accent); color:var(--on-accent); font-family:"IBM Plex Mono",monospace; font-size:.62rem; font-weight:500;
+  display:flex; align-items:center; justify-content:center; letter-spacing:0;
+}
+.step h3{margin-bottom:-2px}
+.clicks{
+  font-family:"IBM Plex Mono",monospace; font-size:.8rem; color:var(--ink-2);
+  background:var(--surface-2); border-radius:8px; padding:10px 13px; overflow-wrap:anywhere;
+}
+.clicks b{color:var(--accent); font-weight:500}
+
+code{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.86em; background:var(--surface-2); border:1px solid var(--line); border-radius:4px; padding:1px 5px; color:var(--ink-2)}
+
+ul,ol{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:7px}
+li{padding-left:2px}
+li::marker{color:var(--muted)}
+.bare{list-style:none; padding-left:0}
+.bare li{display:flex; gap:10px; align-items:flex-start}
+.tick{flex:0 0 auto; font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--accent); margin-top:2px}
+
+.note{border-left:3px solid var(--warn); background:var(--warn-soft); border-radius:0 8px 8px 0; padding:13px 16px; font-size:.9rem; color:var(--ink); display:flex; flex-direction:column; gap:6px}
+.note.ok{border-color:var(--ok); background:var(--ok-soft)}
+.note.stop{border-color:var(--stop); background:var(--stop-soft)}
+.note strong{font-family:"Archivo",sans-serif; font-size:.82rem; letter-spacing:.04em; text-transform:uppercase}
+
+/* ---------- ad preview ---------- */
+.ad{background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow)}
+.ad-head{padding:16px 20px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--surface-2)}
+.ad-body{padding:20px; display:flex; flex-direction:column; gap:16px}
+.small{font-size:.86rem; color:var(--ink-2)}
+.mut{color:var(--muted); font-size:.84rem}
+.hr{height:1px; background:var(--line); border:0; margin:6px 0}
+
+footer{margin-top:70px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:.84rem; display:flex; flex-direction:column; gap:6px}
+
+@media (max-width:560px){
+  .mast-in{padding:40px 20px 34px}
+  .shell{padding:0 20px 80px}
+  .card{padding:18px}
+  section{padding-top:48px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+</style>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="mast-top">
+      <div class="wordmark">astonous <span>ship</span></div>
+      <div class="eyebrow">LinkedIn Ads &middot; US &middot; Lead Generation</div>
+    </div>
+    <h1>Ten leads in thirty days, from a standing start</h1>
+    <p class="dek">Everything you need to launch the first Astonous Ship campaign on LinkedIn: the exact targeting the founder asked for, three finished ads you can paste in, the form, the budget maths, and a click-by-click build. Written for someone who has never opened Campaign Manager before.</p>
+    <div class="stats">
+      <div class="stat"><b>$1,650</b><small>Planned 30-day spend</small></div>
+      <div class="stat"><b>15&ndash;18</b><small>Expected leads</small></div>
+      <div class="stat"><b>~$95</b><small>Target cost per lead</small></div>
+      <div class="stat"><b>3&ndash;4 hrs</b><small>Setup time, one sitting</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+<section id="founder">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">01</span><h2>The plan, in plain English</h2></div>
+    <p class="mut">Read this part to the founder. No jargon, nothing to look up.</p>
+  </div>
+
+  <div class="stack">
+    <div class="prose stack">
+      <p><strong>What we are doing.</strong> We are paying LinkedIn to show one advert to a very specific list of people in the United States &mdash; the people who run shipping inside companies that already use Salesforce. When someone taps the advert, a short form opens <em>inside LinkedIn</em> with their name, work email and company already filled in. They tap Submit. That is a lead, and it lands in our inbox within seconds.</p>
+      <p><strong>Why a form inside LinkedIn instead of our website.</strong> Sending people to a website costs us most of them &mdash; the page loads slowly on a phone, they have to type their details, they give up. LinkedIn's own form is pre-filled from their profile, so it takes two taps. It typically converts around four times better. Fewer visitors to the site, far more leads. That is the whole trade and it is a good one.</p>
+      <p><strong>What the founder asked for, and where each piece landed.</strong></p>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Founder's instruction</th><th>How it is handled</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td><em>&ldquo;Image is good&rdquo;</em></td><td>We use the existing square creative as-is for Ad&nbsp;A, and write two more ads around it so we can see which message wins.</td><td>Section&nbsp;04</td></tr>
+          <tr><td><em>&ldquo;We target only US&rdquo;</em></td><td>Location set to United States, and switched from the default to <strong>Permanently in this location</strong> &mdash; otherwise we pay for tourists and expats browsing from abroad.</td><td>Section&nbsp;03</td></tr>
+          <tr><td><em>&ldquo;Exclude our existing customers&rdquo;</em></td><td>We upload the customer list as an exclusion. There is a catch &mdash; LinkedIn needs 300 matched companies before it will use a list &mdash; so there is a documented workaround plus a Salesforce-side safety net.</td><td>Section&nbsp;03</td></tr>
+          <tr><td><em>&ldquo;Specific industry&rdquo;</em></td><td>Manufacturing, wholesale/distribution, retail and consumer goods, medical devices and pharma. Companies that physically ship boxes. Consultancies, agencies, education and government are excluded.</td><td>Section&nbsp;03</td></tr>
+          <tr><td><em>&ldquo;Specific titles that we look&rdquo;</em></td><td>Two separate title lists, run as two separate campaigns: the operations people who feel the pain, and the Salesforce people who install the fix.</td><td>Section&nbsp;03</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <span class="chip">The bet</span>
+        <p class="small">Astonous Ship costs $200 a month. A single customer who stays a year is worth $2,400. If we spend $1,650 and land even two customers out of fifteen leads, the campaign pays for itself several times over. That is why $95 per lead is an acceptable price, even though it sounds expensive next to Google or Meta.</p>
+      </div>
+      <div class="card">
+        <span class="chip chip-warn">The honest risk</span>
+        <p class="small">LinkedIn is the most expensive ad platform in B2B &mdash; clicks run $9&ndash;16 for senior US audiences. The first two weeks are partly an experiment: we are buying data on which message and which job titles respond. Month two is where the cost per lead usually drops, because by then we know what to switch off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">02</span><h2>Budget, and how we get to ten leads</h2></div>
+    <p class="mut">The arithmetic behind the number, so nobody has to take it on faith.</p>
+  </div>
+
+  <div class="stack">
+    <p class="prose">A LinkedIn lead campaign is four numbers multiplied together: how much you spend, what a click costs, what share of clickers finish the form, and what that leaves you per lead. Here are three budget levels using the same assumptions.</p>
+
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Scenario</th><th class="num">Daily</th><th class="num">30-day spend</th><th class="num">Cost/click</th><th class="num">Clicks</th><th class="num">Form finish</th><th class="num">Leads</th><th class="num">Cost/lead</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Floor &mdash; hits the goal, no room to test</td><td class="num">$40</td><td class="num">$1,200</td><td class="num">$13.00</td><td class="num">92</td><td class="num">12%</td><td class="num">11</td><td class="num">$109</td></tr>
+          <tr class="hi"><td><strong>Planned &mdash; recommended</strong></td><td class="num">$55</td><td class="num">$1,650</td><td class="num">$12.00</td><td class="num">137</td><td class="num">13%</td><td class="num"><strong>18</strong></td><td class="num">$92</td></tr>
+          <tr><td>Push &mdash; if the founder wants speed</td><td class="num">$80</td><td class="num">$2,400</td><td class="num">$11.00</td><td class="num">218</td><td class="num">14%</td><td class="num">31</td><td class="num">$78</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>These are planning assumptions, not promises</strong>
+      <p>The cost-per-click range comes from what senior US operations and IT audiences typically cost on LinkedIn; 13% is close to LinkedIn's own reported average completion rate for native lead forms. Your real numbers will differ. Treat the table as a model to check reality against on day 7 &mdash; not a forecast to quote to anyone.</p>
+    </div>
+
+    <h3 style="margin-top:8px">Why $55/day and not $40</h3>
+    <div class="prose stack">
+      <p>At $40/day split across two campaigns, each campaign gets $20/day &mdash; which buys roughly one and a half clicks. LinkedIn's delivery system needs volume to work out who to show the ad to, and at that trickle it never settles. You also cannot pause a losing ad without dropping below the point where anything delivers at all.</p>
+      <p>$55/day gives each campaign about $27, which is enough to gather a real signal in week one and still leave you the freedom to kill a bad ad in week two. If the budget is genuinely capped at $1,200, run <strong>one</strong> campaign at $40/day rather than two at $20 &mdash; concentration beats coverage at small budgets.</p>
+    </div>
+
+    <div class="grid3">
+      <div class="card-flat"><span class="chip chip-plain">Split</span><p class="small"><strong>55%</strong> to the Salesforce/RevOps campaign, <strong>45%</strong> to Operations. The Salesforce crowd recognises the problem faster, so it usually produces the first leads.</p></div>
+      <div class="card-flat"><span class="chip chip-plain">Bidding</span><p class="small">Choose <strong>Manual bidding</strong> and enter the <em>bottom</em> of LinkedIn's suggested range. Automatic bidding will spend your whole daily budget on day one at whatever price it likes.</p></div>
+      <div class="card-flat"><span class="chip chip-plain">Billing</span><p class="small">LinkedIn charges after you spend, on the card on file. Set the campaign <strong>end date</strong> at 30 days &mdash; a campaign with no end date runs until someone remembers to stop it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="targeting">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">03</span><h2>Who we target</h2></div>
+    <p class="mut">Copy these values straight into the audience builder. Every field below is a real LinkedIn option.</p>
+  </div>
+
+  <div class="stack-lg">
+
+    <div class="card">
+      <h3>Settings that apply to both campaigns</h3>
+      <div class="field">
+        <div class="lbl">Location <em>&mdash; and change the dropdown, this is the one everyone misses</em></div>
+        <div class="val">United States
+
+Set the selector to: "Permanently in this location"
+NOT the default "Recently or permanently in this location"</div>
+      </div>
+      <div class="field">
+        <div class="lbl">Profile language</div>
+        <div class="val">English</div>
+      </div>
+      <div class="field">
+        <div class="lbl">Company size <em>&mdash; under Company attributes</em></div>
+        <div class="val">51-200 employees
+201-500 employees
+501-1,000 employees
+1,001-5,000 employees</div>
+      </div>
+      <div class="field">
+        <div class="lbl">Two switches to turn OFF</div>
+        <div class="val">Enable Audience Expansion .......... OFF
+LinkedIn Audience Network .......... OFF</div>
+      </div>
+      <p class="small">Audience Expansion lets LinkedIn add &ldquo;similar&rdquo; people it picks itself, which quietly undoes the targeting the founder asked for. The Audience Network shows your ad on third-party apps and games &mdash; cheap impressions, near-worthless leads. Both are on by default. Turn both off.</p>
+      <div class="note"><strong>Audience size rule</strong><p>Watch the forecast panel on the right. Keep each campaign between <strong>50,000 and 300,000</strong> people. Below 50,000 LinkedIn under-delivers and the click price climbs. If you land under 50,000, remove the industry filter first &mdash; job title is doing the important work.</p></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="ad-head" style="margin:-22px -24px 0; border-radius:11px 11px 0 0">
+          <div><span class="chip">Campaign A</span></div>
+          <div class="eyebrow">45% of budget</div>
+        </div>
+        <h3 style="margin-top:8px">Operations &amp; Fulfillment &mdash; the people in pain</h3>
+        <p class="small">They feel the wasted hours and the overpaid carrier invoices. They own the budget. They are slower to click but worth more when they do.</p>
+        <div class="field">
+          <div class="lbl">Job titles <em>&mdash; paste one per line into the Job Titles box</em></div>
+          <div class="val">Chief Operating Officer
+Vice President of Operations
+Director of Operations
+Head of Operations
+Operations Manager
+Director of Fulfillment
+Fulfillment Manager
+Shipping Manager
+Logistics Manager
+Director of Logistics
+Vice President of Supply Chain
+Director of Supply Chain
+Supply Chain Manager
+Distribution Manager
+Warehouse Manager
+Director of Customer Service
+Customer Service Manager
+Director of Customer Experience
+Order Management Specialist</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ad-head" style="margin:-22px -24px 0; border-radius:11px 11px 0 0">
+          <div><span class="chip">Campaign B</span></div>
+          <div class="eyebrow">55% of budget</div>
+        </div>
+        <h3 style="margin-top:8px">Salesforce &amp; RevOps &mdash; the people who install the fix</h3>
+        <p class="small">They already live in Salesforce and already browse the AppExchange. They recognise the problem in the first line of the ad, which is why this campaign usually returns the first leads.</p>
+        <div class="field">
+          <div class="lbl">Job titles</div>
+          <div class="val">Salesforce Administrator
+Senior Salesforce Administrator
+Salesforce Business Analyst
+Salesforce Developer
+Salesforce Consultant
+Salesforce Architect
+CRM Manager
+CRM Administrator
+Director of Revenue Operations
+Revenue Operations Manager
+Director of Sales Operations
+Sales Operations Manager
+Business Systems Analyst
+Business Systems Manager
+Director of Business Systems
+Director of Information Technology
+IT Director
+IT Manager
+Chief Information Officer</div>
+        </div>
+        <div class="field">
+          <div class="lbl">Optional narrowing <em>&mdash; add with AND if the audience is over 300k</em></div>
+          <div class="val">Member Skills:
+  Salesforce.com
+  Salesforce.com Administration
+  Salesforce Sales Cloud
+  Salesforce Service Cloud
+  Salesforce Lightning</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Industries &mdash; companies that physically ship things</h3>
+      <p class="small">Add this as a second <strong>AND</strong> block under Company attributes &rarr; Company Industries. If it pushes the audience below 50,000, drop it from Campaign B first and keep it on Campaign A.</p>
+      <div class="field">
+        <div class="lbl">Include</div>
+        <div class="val">MANUFACTURING
+  Industrial Machinery Manufacturing
+  Automation Machinery Manufacturing
+  Medical Equipment Manufacturing
+  Computers and Electronics Manufacturing
+  Appliances, Electrical, and Electronics Manufacturing
+  Motor Vehicle Parts Manufacturing
+  Chemical Manufacturing
+  Plastics Manufacturing
+  Packaging and Containers Manufacturing
+  Furniture and Home Furnishings Manufacturing
+  Apparel Manufacturing
+  Food and Beverage Manufacturing
+  Sporting Goods Manufacturing
+  Pharmaceutical Manufacturing
+
+DISTRIBUTION AND RETAIL
+  Wholesale
+  Wholesale Import and Export
+  Wholesale Machinery
+  Wholesale Drugs and Sundries
+  Retail
+  Online and Mail Order Retail
+  Retail Apparel and Fashion
+  Retail Health and Personal Care Products
+  Retail Office Equipment
+  Consumer Goods
+
+ADJACENT
+  Transportation, Logistics, Supply Chain and Storage
+  Medical Device
+  Biotechnology Research</div>
+      </div>
+      <div class="field">
+        <div class="lbl">Exclude <em>&mdash; the Exclude tab, not Include</em></div>
+        <div class="val">Staffing and Recruiting
+IT Services and IT Consulting
+Business Consulting and Services
+Advertising Services
+Higher Education
+Government Administration
+Non-profit Organizations
+Armed Forces</div>
+      </div>
+      <div class="note"><strong>Why exclude IT consulting</strong><p>Salesforce implementation partners will click out of professional curiosity and cost you $12 a time without ever buying. They are a real channel &mdash; just a different campaign, with a different message about reselling. Keep them out of this one.</p></div>
+    </div>
+
+    <div class="card">
+      <h3>Excluding existing customers</h3>
+      <p class="small">This is the founder's request, and it has a wrinkle worth understanding before you promise it works perfectly.</p>
+
+      <div class="clicks"><b>Campaign Manager</b> &rarr; <b>Assets</b> &rarr; <b>Matched audiences</b> &rarr; <b>Create audience</b> &rarr; <b>Upload a list</b> &rarr; <b>Company list</b></div>
+
+      <p class="small">Download LinkedIn's CSV template and fill as many columns as you can. Match rates jump when you supply more than just the name:</p>
+      <div class="field">
+        <div class="lbl">CSV columns &mdash; fill the starred ones at minimum</div>
+        <div class="val">companyname *
+companywebsite *
+linkedincompanypageurl *
+companyemaildomain
+country
+city
+state
+zipcode
+industry
+stockticker</div>
+      </div>
+
+      <div class="note stop">
+        <strong>The 300-company minimum</strong>
+        <p>LinkedIn will not let you use a matched audience until it has matched roughly <strong>300 companies</strong>. Astonous Ship has around 100 customers, so a customer-only list will be rejected. Do this instead, in order:</p>
+      </div>
+
+      <ol class="stack" style="gap:9px">
+        <li><strong>Pad the list legitimately.</strong> Add every company you would not want to pay to reach anyway: churned customers, trial orgs that never converted, open opportunities already in a sales conversation, named competitors, Salesforce implementation partners, and Astonous itself. For most B2B companies this clears 300 comfortably, and every entry is one you genuinely want excluded.</li>
+        <li><strong>If it still falls short, switch to a Contact list.</strong> Export every known contact email at your customer accounts from Salesforce. Contact lists match at the person level and need about 300 matched <em>members</em> &mdash; 100 companies with three contacts each gets you there.</li>
+        <li><strong>Whatever happens, add the Salesforce safety net.</strong> Ad targeting is never airtight. Route every incoming LinkedIn lead through a duplicate rule against <code>Account.Website</code> and <code>Account.Name</code>, and auto-flag matches as <em>Existing customer &mdash; do not contact</em>. This costs nothing, takes twenty minutes, and catches what LinkedIn misses.</li>
+      </ol>
+
+      <div class="grid2" style="margin-top:4px">
+        <div class="card-flat"><span class="chip chip-warn">Timing</span><p class="small">Uploaded lists take <strong>24&ndash;48 hours</strong> to process. Do this step <em>first</em>, before anything else, or it will hold up your launch day.</p></div>
+        <div class="card-flat"><span class="chip chip-warn">Where it goes</span><p class="small">Once processed, attach it in the campaign's audience step under <strong>Exclude</strong> &rarr; <strong>Company</strong> &rarr; <strong>Company list</strong>. Attaching it to Include by mistake is a genuinely common and expensive slip &mdash; double-check the tab.</p></div>
+      </div>
+    </div>
+
+    <div class="card-flat">
+      <h4>Two more exclusions worth adding</h4>
+      <ul class="bare small">
+        <li><span class="tick">&rarr;</span><span><strong>Job seniorities:</strong> exclude <em>Entry</em>, <em>Training</em> and <em>Unpaid</em>. Students and interns hold titles like &ldquo;Salesforce Administrator&rdquo; while having no budget whatsoever.</span></li>
+        <li><span class="tick">&rarr;</span><span><strong>Your own company:</strong> exclude Astonous under Company Names, so your team's clicks do not eat the budget.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="ads">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">04</span><h2>The ads</h2></div>
+    <p class="mut">Three finished single-image ads. Build all three in each campaign &mdash; LinkedIn rotates them and you learn which message works.</p>
+  </div>
+
+  <div class="stack-lg">
+
+    <div class="card">
+      <h3>Before you paste: how LinkedIn shows this</h3>
+      <div class="grid3">
+        <div class="card-flat"><span class="chip chip-plain">Intro text</span><p class="small">600 characters allowed, but only about <strong>150 show</strong> before &ldquo;see more&rdquo;. Every ad below front-loads the hook into the first two sentences.</p></div>
+        <div class="card-flat"><span class="chip chip-plain">Headline</span><p class="small">200 allowed, keep under <strong>70</strong>. It sits in bold directly under the image and is the single most-read line.</p></div>
+        <div class="card-flat"><span class="chip chip-plain">Description</span><p class="small">Only appears in some placements. Fill it anyway &mdash; it costs nothing and occasionally it is all someone sees.</p></div>
+      </div>
+      <div class="field">
+        <div class="lbl">Image spec &mdash; the founder's creative already fits</div>
+        <div class="val">Ratio ........ 1:1 square (1200 x 1200 px) -- best for mobile feed
+File ......... JPG or PNG, under 5 MB
+Text on image  No limit on LinkedIn -- your headline-in-image is fine
+CTA button ... Request Demo</div>
+      </div>
+      <div class="note ok"><strong>One note on the existing image</strong><p>The headline and the four carrier logos read perfectly at phone size. The Salesforce screenshot inside it will not &mdash; the rate table becomes texture. That is fine and even useful: it signals &ldquo;this is a real product inside Salesforce&rdquo; without asking anyone to read it. Do not shrink the headline to fit more screenshot in.</p></div>
+    </div>
+
+    <!-- AD A -->
+    <div class="ad">
+      <div class="ad-head">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap"><span class="chip">Ad A</span><strong style="font-family:Archivo,sans-serif">The tab-switching angle</strong></div>
+        <span class="chip chip-ok">Use the founder's image</span>
+      </div>
+      <div class="ad-body">
+        <p class="small"><strong>Why it works:</strong> it describes the reader's literal Tuesday morning before it mentions a product. Recognition first, pitch second.</p>
+        <div class="field">
+          <div class="lbl">Introductory text</div>
+          <div class="val">Your ops team opens Salesforce. Then FedEx.com. Then UPS.com. Then types the tracking number back into Salesforce by hand.
+
+Astonous Ship puts all of it on the record itself. Compare FedEx, UPS, USPS and DHL rates side by side, print the label, and let tracking update itself every hour -- on the Order, the Case, the Account, any object you already use.
+
+100% Salesforce-native. No middleware, no second login, no copy-paste.
+
+4.98 stars from 66 AppExchange reviews. Book a 15-minute demo on your own org.</div>
+        </div>
+        <div class="grid2">
+          <div class="field"><div class="lbl">Headline <em>46 chars</em></div><div class="val">Print carrier labels without leaving Salesforce</div></div>
+          <div class="field"><div class="lbl">Description</div><div class="val">Native multi-carrier shipping for Sales Cloud, Service Cloud and Order Management.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD B -->
+    <div class="ad">
+      <div class="ad-head">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap"><span class="chip">Ad B</span><strong style="font-family:Archivo,sans-serif">The money angle</strong></div>
+        <span class="chip chip-plain">New image needed</span>
+      </div>
+      <div class="ad-body">
+        <p class="small"><strong>Why it works:</strong> it aims at the person who signs the cheque. Wasted hours are annoying; overpaid carrier invoices are a line item. <strong>Image:</strong> reuse the rate-comparison table from the existing creative, cropped large &mdash; three carriers, three prices, one clearly cheaper.</p>
+        <div class="field">
+          <div class="lbl">Introductory text</div>
+          <div class="val">Your reps pick the first carrier in the list. Nobody rate-shops. That is real money walking out of the warehouse every single day.
+
+Astonous Ship shows FedEx, UPS, USPS and DHL rates side by side -- before the label prints -- on any Salesforce object. 20+ carriers configured on day one, plus LTL freight through XPO, RoadRunner and Southeastern Freight Lines.
+
+Because it is 100% native, every shipment cost sits next to the account that caused it. Which means you can finally report on it.
+
+See it running on your own org. 15 minutes.</div>
+        </div>
+        <div class="grid2">
+          <div class="field"><div class="lbl">Headline <em>52 chars</em></div><div class="val">Compare every carrier rate before you print the label</div></div>
+          <div class="field"><div class="lbl">Description</div><div class="val">FedEx, UPS, USPS, DHL and LTL freight, quoted inside Salesforce.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD C -->
+    <div class="ad">
+      <div class="ad-head">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap"><span class="chip">Ad C</span><strong style="font-family:Archivo,sans-serif">The proof angle</strong></div>
+        <span class="chip chip-plain">New image needed</span>
+      </div>
+      <div class="ad-body">
+        <p class="small"><strong>Why it works:</strong> 4.98 from 66 reviews is a genuinely rare number on the AppExchange and it does the persuading for you. <strong>Image:</strong> the rating and review count set very large on a clean field, with the AppExchange mark and a single customer quote underneath.</p>
+        <div class="field">
+          <div class="lbl">Introductory text</div>
+          <div class="val">66 reviews. 4.98 out of 5. 100+ companies now shipping from inside Salesforce.
+
+Astonous Ship is a 100% native app -- labels, rate quotes, pickups, returns and hourly tracking updates all live on your Salesforce records. Nothing syncs, because nothing has to.
+
+Works with Sales Cloud, Service Cloud and Salesforce Order Management. Agentforce-ready.
+
+Book a 15-minute demo and we will run it on your own org, with your own carriers.</div>
+        </div>
+        <div class="grid2">
+          <div class="field"><div class="lbl">Headline <em>48 chars</em></div><div class="val">The highest-rated shipping app on the AppExchange</div></div>
+          <div class="field"><div class="lbl">Description</div><div class="val">4.98 stars, 66 reviews, 100+ subscribers. Native Salesforce shipping.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-flat">
+      <h4>Hold this one back for week three</h4>
+      <p class="small">A returns-and-service angle for the Service Cloud half of Campaign A. Launch it only once you have killed a weaker ad, so you never run more than three at a time per campaign.</p>
+      <div class="field">
+        <div class="lbl">Ad D &mdash; introductory text</div>
+        <div class="val">A customer emails about a damaged order. Your agent opens the Case, then a carrier portal, then a spreadsheet to log the RMA. Three systems for one return.
+
+With Astonous Ship the return label is generated from the Case itself, and the return tracks back to that same Case automatically. Your agent never leaves the record.
+
+100% Salesforce-native. 4.98 stars from 66 reviews.</div>
+      </div>
+      <div class="field"><div class="lbl">Headline</div><div class="val">Generate return labels straight from the Case</div></div>
+    </div>
+
+    <div class="note"><strong>Rules for running three ads at once</strong><p>Same form, same audience, same budget &mdash; only the message changes. That is what makes the test readable. Do not edit an ad's text after launch; LinkedIn resets its learning and you lose the comparison. Create a new ad instead and pause the old one.</p></div>
+
+  </div>
+</section>
+
+<section id="form">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">05</span><h2>The lead form</h2></div>
+    <p class="mut">Where the lead actually happens. Build it once, use it on all three ads.</p>
+  </div>
+
+  <div class="stack">
+    <p class="prose">Every field you add costs you leads. Every field you remove costs you qualification. The balance below is five pre-filled fields plus two quick multiple-choice questions &mdash; enough for a salesperson to prioritise the call, short enough that people finish it on a phone.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Screen 1 &mdash; the offer</h3>
+        <div class="field"><div class="lbl">Form name <em>internal only</em></div><div class="val">US | Astonous Ship | Demo Request | v1</div></div>
+        <div class="field"><div class="lbl">Headline <em>60 char limit</em></div><div class="val">See Astonous Ship on your own Salesforce org</div></div>
+        <div class="field"><div class="lbl">Details <em>160 char limit</em></div><div class="val">15 minutes, your carriers, your objects. We will show live rate comparison, label printing and automatic tracking -- then send you the recording.</div></div>
+        <div class="field"><div class="lbl">Privacy policy URL <em>required by LinkedIn</em></div><div class="val">https://astonous.com/privacy-policy</div></div>
+        <div class="field"><div class="lbl">Privacy policy text</div><div class="val">By submitting, you agree that Astonous may contact you about Astonous Ship. We do not share your details with anyone else.</div></div>
+      </div>
+
+      <div class="card">
+        <h3>Screen 2 &mdash; the fields</h3>
+        <div class="field">
+          <div class="lbl">Profile fields <em>&mdash; these auto-fill, they cost nothing</em></div>
+          <div class="val">First name          [pre-filled]
+Last name           [pre-filled]
+Work email          [pre-filled]
+Company name        [pre-filled]
+Job title           [pre-filled]</div>
+        </div>
+        <p class="small"><strong>Leave phone number off.</strong> It is the single biggest drop-off field on LinkedIn forms and it does not auto-fill. Your salesperson can ask for it on the reply email.</p>
+        <div class="field">
+          <div class="lbl">Custom question 1 <em>multiple choice</em></div>
+          <div class="val">Roughly how many shipments do you create per month?
+  Under 100
+  100 - 500
+  500 - 2,000
+  2,000+</div>
+        </div>
+        <div class="field">
+          <div class="lbl">Custom question 2 <em>multiple choice</em></div>
+          <div class="val">Which carriers do you use most?
+  FedEx
+  UPS
+  USPS
+  DHL
+  LTL / freight
+  A mix of several</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Screen 3 &mdash; the thank-you</h3>
+        <div class="field"><div class="lbl">Confirmation message</div><div class="val">Thanks -- we have got it. Someone from the Astonous team will email you within one business day to book a time. In the meantime, here is a two-minute look at the app.</div></div>
+        <div class="field"><div class="lbl">Call to action</div><div class="val">Button text: Watch the demo
+Landing page:  https://astonous.com/  (or your demo video page)</div></div>
+        <p class="small">This page is free traffic you already paid for. Send it somewhere that keeps the momentum &mdash; the product demo video, not the homepage, if you have the choice.</p>
+      </div>
+
+      <div class="card">
+        <h3>Getting the leads out of LinkedIn</h3>
+        <p class="small">Leads sit in Campaign Manager until you fetch them, and they expire after 90 days. Set up delivery on day one &mdash; a lead nobody sees for four days is a lost lead.</p>
+        <div class="clicks"><b>Campaign Manager</b> &rarr; <b>Analyze</b> &rarr; <b>Lead gen forms</b> &rarr; select the form &rarr; <b>Download leads</b></div>
+        <ul class="bare small">
+          <li><span class="tick">1</span><span><strong>Best:</strong> connect Salesforce natively. <em>Campaign Manager &rarr; Data integrations &rarr; Salesforce</em>. Leads land as Salesforce Leads automatically. Fitting, given what you sell.</span></li>
+          <li><span class="tick">2</span><span><strong>Good enough:</strong> Zapier from LinkedIn Lead Ads to Salesforce or to a Slack channel.</span></li>
+          <li><span class="tick">3</span><span><strong>Minimum:</strong> add yourself under <em>Lead notifications</em> so LinkedIn emails you on every submission, and download the CSV each morning.</span></li>
+        </ul>
+        <div class="note ok"><strong>Speed is the whole game</strong><p>A demo request answered within an hour converts several times better than one answered the next day. Decide <em>now</em> who replies, and what they send. Ten leads nobody calls is a failed campaign with good-looking metrics.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">06</span><h2>Building it, click by click</h2></div>
+    <p class="mut">Steps 1&ndash;4 are preparation and must be done days before launch. Steps 5&ndash;14 are one sitting.</p>
+  </div>
+
+  <div class="steps">
+
+    <div class="step" data-n="1">
+      <h3>Get access to the LinkedIn Page</h3>
+      <p class="small">You cannot run ads without being a <strong>Page admin</strong> on the Astonous company page. Ask the founder to add you: Company Page &rarr; Admin tools &rarr; Manage admins &rarr; Add admin. Do this first; it blocks everything else.</p>
+    </div>
+
+    <div class="step" data-n="2">
+      <h3>Create the ad account</h3>
+      <div class="clicks">Go to <b>linkedin.com/campaignmanager</b> &rarr; <b>Create account</b></div>
+      <div class="field"><div class="lbl">Fill in exactly this</div><div class="val">Account name .... Astonous - US Paid Media
+Currency ........ USD  (permanent -- you cannot change it later)
+LinkedIn Page ... Astonous</div></div>
+      <p class="small">Then add a payment card under <em>Account settings &rarr; Billing</em>. LinkedIn bills after you spend, not before.</p>
+    </div>
+
+    <div class="step" data-n="3">
+      <h3>Install the Insight Tag</h3>
+      <div class="clicks"><b>Analyze</b> &rarr; <b>Insight tag</b> &rarr; <b>Install my Insight Tag</b> &rarr; copy the snippet</div>
+      <p class="small">Send that snippet to whoever manages astonous.com, to be pasted before the closing <code>&lt;/body&gt;</code> tag on every page &mdash; or added as a Custom HTML tag in Google Tag Manager. It can take 24 hours to show <strong>Active</strong>.</p>
+      <p class="small">You do not need it for this campaign to run. Install it anyway: from the day it goes live it starts collecting website visitors you can retarget later, and that pool is worth more every week you wait. Skipping it is the most common regret in month two.</p>
+    </div>
+
+    <div class="step" data-n="4">
+      <h3>Upload the customer exclusion list</h3>
+      <p class="small">Follow Section 03. This takes 24&ndash;48 hours to process, which is why it sits here at step 4 rather than in the middle of build day.</p>
+    </div>
+
+    <div class="step" data-n="5">
+      <h3>Create the campaign group</h3>
+      <div class="clicks"><b>Advertise</b> &rarr; <b>Create</b> &rarr; <b>Campaign group</b></div>
+      <div class="field"><div class="lbl">Name it</div><div class="val">US | Astonous Ship | Lead Gen | Launch</div></div>
+      <p class="small">Set the group budget to your total &mdash; $1,650 &mdash; and give it a start and end date 30 days apart. This is your hard ceiling: even if a campaign misbehaves, the group cannot overspend it.</p>
+    </div>
+
+    <div class="step" data-n="6">
+      <h3>Create Campaign B first</h3>
+      <p class="small">Build the Salesforce/RevOps campaign first &mdash; it carries more budget and is likelier to produce the early wins. You will duplicate it for Campaign A in step 13.</p>
+      <div class="field"><div class="lbl">Campaign name</div><div class="val">US | SF Admin + RevOps | Mfg-Dist | LGF | Aug</div></div>
+      <p class="small">Naming looks fussy until you have nine campaigns. Country, audience, industry, format, month &mdash; every report you ever run will thank you.</p>
+    </div>
+
+    <div class="step" data-n="7">
+      <h3>Choose the objective</h3>
+      <div class="clicks">Objective column <b>Conversions</b> &rarr; select <b>Lead generation</b></div>
+      <div class="note stop"><strong>Do not pick Website visits</strong><p>It is the tempting one and it is wrong here. <em>Website visits</em> buys you clicks and stops caring what happens next. <em>Lead generation</em> unlocks the native form and tells LinkedIn to find people who actually submit things. Same audience, very different outcome.</p></div>
+    </div>
+
+    <div class="step" data-n="8">
+      <h3>Build the audience</h3>
+      <p class="small">Work top to bottom, copying from Section 03: Location &rarr; change to &ldquo;Permanently in this location&rdquo; &rarr; Profile language &rarr; Audience attributes.</p>
+      <div class="field"><div class="lbl">The AND / OR logic, which trips up everyone</div><div class="val">Everything inside ONE box is OR
+  (Salesforce Administrator OR CRM Manager OR IT Director...)
+
+Each "Narrow audience further" box is AND
+  (any of those titles) AND (any of those industries)
+                        AND (any of those company sizes)</div></div>
+      <p class="small">So: put all 19 job titles in one Job Titles box. Then click <em>Narrow audience further &rarr; AND</em> and add Company Industries. Then narrow again for Company Size. Then switch to the <strong>Exclude</strong> tab and add your customer list, the excluded industries, the excluded seniorities and Astonous itself.</p>
+      <p class="small">Finally, scroll down and <strong>uncheck Enable Audience Expansion</strong> and <strong>uncheck the LinkedIn Audience Network</strong>. Check the forecast panel reads between 50,000 and 300,000 before moving on.</p>
+      <p class="small"><strong>Save this as a template</strong> &mdash; there is a Save button at the top of the audience panel. You will want it again.</p>
+    </div>
+
+    <div class="step" data-n="9">
+      <h3>Ad format and placement</h3>
+      <div class="field"><div class="lbl">Select</div><div class="val">Ad format ......... Single image ad
+LinkedIn Audience Network ... unchecked</div></div>
+    </div>
+
+    <div class="step" data-n="10">
+      <h3>Budget, schedule and bid</h3>
+      <div class="field"><div class="lbl">Campaign B settings</div><div class="val">Daily budget ...... $30
+Start date ........ (tomorrow)
+End date .......... (start + 30 days)
+Optimization goal . Lead
+Bid strategy ...... Manual bidding
+Manual bid ........ the LOWEST figure in LinkedIn's suggested range</div></div>
+      <div class="note"><strong>The 48-hour bid check</strong><p>Manual bidding protects you from overpaying, but bid too low and nothing delivers at all. Two days after launch, look at spend: if you have used less than half the daily budget, raise the bid by 15% and check again in 48 hours. Repeat until it spends. Never jump the bid by more than 15% at once.</p></div>
+    </div>
+
+    <div class="step" data-n="11">
+      <h3>Build the lead form</h3>
+      <p class="small">On the same screen, under Lead gen form, click <strong>Create form</strong> and fill in everything from Section 05. Save it. It is now reusable across every ad and campaign.</p>
+    </div>
+
+    <div class="step" data-n="12">
+      <h3>Build the three ads</h3>
+      <div class="clicks"><b>Create new ad</b> &rarr; name it (Ad A - Tab switching) &rarr; upload image &rarr; paste intro text, headline, description &rarr; CTA: <b>Request Demo</b> &rarr; attach the form &rarr; <b>Save ad</b></div>
+      <p class="small">Repeat for Ad B and Ad C. Use the preview pane on the right and check the mobile view specifically &mdash; that is where most of your audience will see it. Confirm the first sentence is fully visible before &ldquo;see more&rdquo;.</p>
+    </div>
+
+    <div class="step" data-n="13">
+      <h3>Duplicate for Campaign A</h3>
+      <div class="clicks">Campaigns list &rarr; tick Campaign B &rarr; <b>Duplicate</b> &rarr; rename &rarr; swap the job titles &rarr; set daily budget <b>$25</b></div>
+      <div class="field"><div class="lbl">Campaign A name</div><div class="val">US | Ops + Fulfillment | Mfg-Dist | LGF | Aug</div></div>
+      <p class="small">Duplicating carries the exclusions, the form and all three ads across. Change only the job titles and the budget. Everything else stays identical, which is what makes the two campaigns comparable.</p>
+    </div>
+
+    <div class="step" data-n="14">
+      <h3>Final review, then launch</h3>
+      <p class="small">Run the checklist in Section 07 before you click Launch. Ads go through review and normally start delivering within 24 hours.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">07</span><h2>Pre-launch checklist</h2></div>
+    <p class="mut">Twelve items. Every one of them is a mistake someone has paid for.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 style="color:var(--muted)">Targeting</h4>
+      <ul class="bare small">
+        <li><span class="tick">&#9744;</span><span>Location says United States <strong>and</strong> the dropdown says &ldquo;Permanently in this location&rdquo;</span></li>
+        <li><span class="tick">&#9744;</span><span>Audience Expansion is <strong>off</strong></span></li>
+        <li><span class="tick">&#9744;</span><span>LinkedIn Audience Network is <strong>off</strong></span></li>
+        <li><span class="tick">&#9744;</span><span>Customer list is attached under <strong>Exclude</strong>, not Include</span></li>
+        <li><span class="tick">&#9744;</span><span>Forecast reads between 50,000 and 300,000</span></li>
+        <li><span class="tick">&#9744;</span><span>Entry-level and Training seniorities excluded</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--muted)">Money and mechanics</h4>
+      <ul class="bare small">
+        <li><span class="tick">&#9744;</span><span>Campaign group has a hard budget cap and an <strong>end date</strong></span></li>
+        <li><span class="tick">&#9744;</span><span>Objective is <strong>Lead generation</strong>, not Website visits</span></li>
+        <li><span class="tick">&#9744;</span><span>Bid strategy is Manual, at the bottom of the suggested range</span></li>
+        <li><span class="tick">&#9744;</span><span>Lead notification email goes to a real person who checks it</span></li>
+        <li><span class="tick">&#9744;</span><span>Privacy policy URL loads &mdash; click it yourself</span></li>
+        <li><span class="tick">&#9744;</span><span>Someone is named, by name, to reply to leads within one hour</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="optimize">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">08</span><h2>The 30 days after launch</h2></div>
+    <p class="mut">What to look at, when, and what to actually change. Deviating from this calendar is how budgets get wasted.</p>
+  </div>
+
+  <div class="stack">
+    <div class="note stop"><strong>Days 1&ndash;5: do not touch anything</strong><p>LinkedIn needs several days to work out who responds. Every edit resets that. Day-two cost per lead always looks terrifying &mdash; ignore it. Check that money is being spent and ads are approved, and then close the tab.</p></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>When</th><th>What you check</th><th>The trigger</th><th>What you do</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Day 2</strong></td><td>Spend</td><td>Under 50% of daily budget</td><td>Raise the manual bid 15%. Nothing else.</td></tr>
+          <tr><td><strong>Day 6</strong></td><td>Click-through rate</td><td>Below 0.30%</td><td>The message is not landing. Write a fourth ad from a new angle; do not edit the existing ones.</td></tr>
+          <tr><td><strong>Day 6</strong></td><td>Form completion</td><td>Good CTR but under 8% completion</td><td>The form is the problem. Remove custom question 2.</td></tr>
+          <tr><td><strong>Day 10</strong></td><td>Ad performance</td><td>Any ad with 1,000+ impressions and clearly the worst CTR</td><td>Pause it. Two ads per campaign is fine.</td></tr>
+          <tr><td><strong>Day 14</strong></td><td>Cost per lead by campaign</td><td>One campaign is 40%+ cheaper</td><td>Move 20% of the weaker campaign's daily budget to the stronger one.</td></tr>
+          <tr><td><strong>Day 21</strong></td><td>Demographics tab</td><td>Job titles or industries with real spend and zero leads</td><td>Add them to Exclude. This is where the biggest gains hide.</td></tr>
+          <tr><td><strong>Day 21</strong></td><td>Frequency</td><td>Above 4 per member per week</td><td>Audience is too small or budget too concentrated. Widen titles or launch Ad D.</td></tr>
+          <tr><td><strong>Day 28</strong></td><td>Everything</td><td>&mdash;</td><td>Write the report in Section 09 and decide on month two.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>The numbers to judge yourself against</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Metric</th><th>Where to find it</th><th class="num">Worrying</th><th class="num">Fine</th><th class="num">Good</th></tr></thead>
+          <tbody>
+            <tr><td>Click-through rate</td><td>Campaign columns &rarr; Performance</td><td class="num">&lt; 0.30%</td><td class="num">0.40%</td><td class="num">&gt; 0.60%</td></tr>
+            <tr><td>Cost per click</td><td>Same</td><td class="num">&gt; $18</td><td class="num">$12&ndash;14</td><td class="num">&lt; $10</td></tr>
+            <tr><td>Form completion rate</td><td>Columns &rarr; Lead generation</td><td class="num">&lt; 8%</td><td class="num">12%</td><td class="num">&gt; 18%</td></tr>
+            <tr><td>Cost per lead</td><td>Same</td><td class="num">&gt; $180</td><td class="num">$95&ndash;130</td><td class="num">&lt; $80</td></tr>
+            <tr><td>Frequency</td><td>Columns &rarr; Delivery</td><td class="num">&gt; 5</td><td class="num">2&ndash;3</td><td class="num">&lt; 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Set the column preset once: <em>Columns &rarr; Lead generation</em>. It shows leads, cost per lead and completion rate together, which is the only view that matters here.</p>
+    </div>
+
+    <div class="card-flat">
+      <h4>If day 14 arrives and you have fewer than four leads</h4>
+      <ol class="small">
+        <li>Check ads are <strong>Approved</strong>, not stuck in review or rejected. Rejections are silent unless you look.</li>
+        <li>Check spend is actually going out. If not, the bid is too low &mdash; raise 15%.</li>
+        <li>Check CTR. Under 0.30% is a creative problem; above 0.50% with no leads is a form problem. Fix only the one the number points at.</li>
+        <li>Check the audience forecast has not collapsed under 50,000 from stacked exclusions.</li>
+        <li>Only after all four: consider dropping the industry filter from Campaign B. It is the most restrictive layer and the least load-bearing.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">09</span><h2>What to send the founder</h2></div>
+    <p class="mut">Every Monday. Five lines, no dashboard, no jargon.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Weekly update template</h3>
+      <div class="field">
+        <div class="lbl">Paste into email, fill the blanks</div>
+        <div class="val">Astonous Ship - LinkedIn, week [N]
+
+Spent:            $[  ]  of $1,650
+Leads so far:     [  ]   (target 10+ by day 30)
+Cost per lead:    $[  ]  (target under $130)
+Best performing:  Ad [ ], [ ] campaign
+Changed this week: [one line]
+Watching next:    [one line]</div>
+      </div>
+      <p class="small">Send it even in a bad week. A founder who hears nothing assumes the worst, and a founder who hears the bad news early stays calm when it turns.</p>
+    </div>
+
+    <div class="card">
+      <h3>If he asks &ldquo;why is this so expensive?&rdquo;</h3>
+      <p class="small">Answer with the maths, not a defence:</p>
+      <p class="small">&ldquo;A LinkedIn click from a US operations director costs about $12, because we are paying to skip everyone who is not one. At $95 a lead, ten leads costs us roughly $950. Astonous Ship is $2,400 a year per customer. If one lead in five becomes a customer, we spend $475 to earn $2,400. That is the trade. Cheaper platforms cost less per click and cannot find these people at all.&rdquo;</p>
+      <hr class="hr">
+      <h4>And if he asks what happens in month two</h4>
+      <p class="small">Month one buys data as well as leads. By day 30 you will know which message wins, which job titles convert and which industries waste money &mdash; and you will have a retargeting pool from the Insight Tag. Month two typically runs 20&ndash;35% cheaper per lead on the same budget, because you are no longer paying to learn.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mistakes">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">10</span><h2>Ten ways beginners lose the budget</h2></div>
+    <p class="mut">Read once before launch, once on day 7.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="card-flat"><h4>1 &middot; Leaving Audience Expansion on</h4><p class="small">LinkedIn quietly adds &ldquo;similar&rdquo; people and the careful targeting stops meaning anything. It is on by default.</p></div>
+      <div class="card-flat"><h4>2 &middot; Leaving the Audience Network on</h4><p class="small">Your ad ends up in mobile games. Impressions look wonderful, leads do not arrive.</p></div>
+      <div class="card-flat"><h4>3 &middot; Using &ldquo;Recently in this location&rdquo;</h4><p class="small">The default setting. You pay for people who visited the US once, which is the opposite of what the founder asked for.</p></div>
+      <div class="card-flat"><h4>4 &middot; Panicking on day 3</h4><p class="small">Early cost per lead is always ugly. Editing during learning restarts it and guarantees the thing you feared.</p></div>
+      <div class="card-flat"><h4>5 &middot; Too many form fields</h4><p class="small">Phone number and free-text questions are where mobile users quit. Five pre-filled fields and two taps.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card-flat"><h4>6 &middot; One ad per campaign</h4><p class="small">You learn nothing. Three ads, one variable each, is the cheapest research you will ever buy.</p></div>
+      <div class="card-flat"><h4>7 &middot; No end date</h4><p class="small">Campaigns without one run forever. Someone notices in March.</p></div>
+      <div class="card-flat"><h4>8 &middot; Automatic bidding on a small budget</h4><p class="small">It will spend the day's budget by lunchtime at whatever price it feels like. Manual, at the low end.</p></div>
+      <div class="card-flat"><h4>9 &middot; Nobody answers the leads</h4><p class="small">The most expensive mistake on this list. Ten unanswered demo requests is a failed campaign with excellent metrics.</p></div>
+      <div class="card-flat"><h4>10 &middot; Skipping the Insight Tag</h4><p class="small">It costs nothing and it is the only thing that makes month two cheaper than month one. Install it on day one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">11</span><h2>Once the first ten leads land</h2></div>
+    <p class="mut">Not part of this launch. Worth knowing so month two is not another standing start.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><span class="chip">Retarget</span><h4>Website visitors</h4><p class="small">By day 30 the Insight Tag will have a pool of people who visited astonous.com and did not convert. A retargeting campaign against them typically runs at half the cost per lead of cold traffic.</p></div>
+    <div class="card"><span class="chip">Nurture</span><h4>Document ads</h4><p class="small">People who clicked but never submitted respond well to something free &mdash; a carrier rate-shopping checklist, or a one-page Salesforce shipping audit. Lower intent, much lower cost per lead.</p></div>
+    <div class="card"><span class="chip">Channel</span><h4>The partner campaign</h4><p class="small">The Salesforce implementation partners we excluded are a real audience &mdash; with a referral message, not a demo request. Separate campaign, separate budget, do not mix them in.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Astonous Ship &mdash; LinkedIn launch runbook.</strong> Prepared for the first US lead generation campaign.</p>
+  <p>All cost figures are planning benchmarks for narrow US B2B audiences on LinkedIn, not guarantees. Check them against real delivery on day 7 and revise the model, not the goal.</p>
+</footer>
+
+</div>
