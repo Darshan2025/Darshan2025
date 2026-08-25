@@ -1,0 +1,490 @@
+<title>Campaign Fix Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
+
+<style>
+:root{
+  --ground:#EBEEF3; --surface:#FFFFFF; --panel:#F5F7FA; --sunk:#E2E7EE;
+  --ink:#0F151F; --ink-2:#3B4658; --muted:#6B7688; --line:#D2D9E3; --line-2:#BAC3D1;
+  --accent:#0F6E68; --accent-soft:#DCEEEC;
+  --bad:#B4231A; --bad-soft:#FAE3E1;
+  --good:#15703D; --good-soft:#DFF1E6;
+  --warn:#96600A; --warn-soft:#FAEDD6;
+  --on-solid:#FFFFFF;
+  --shadow:0 1px 2px rgba(15,21,31,.05), 0 10px 26px -14px rgba(15,21,31,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0A0E15; --surface:#141A24; --panel:#1B222E; --sunk:#10161F;
+    --ink:#EDF1F7; --ink-2:#B4BECD; --muted:#7F8A9C; --line:#252D3A; --line-2:#333D4D;
+    --accent:#4FC5BB; --accent-soft:#0C2C2A;
+    --bad:#FF7F72; --bad-soft:#361714;
+    --good:#4ECB80; --good-soft:#0E2C1B;
+    --warn:#E3A94F; --warn-soft:#302410;
+    --on-solid:#0A0E15;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px -16px rgba(0,0,0,.85);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0A0E15; --surface:#141A24; --panel:#1B222E; --sunk:#10161F;
+  --ink:#EDF1F7; --ink-2:#B4BECD; --muted:#7F8A9C; --line:#252D3A; --line-2:#333D4D;
+  --accent:#4FC5BB; --accent-soft:#0C2C2A;
+  --bad:#FF7F72; --bad-soft:#361714;
+  --good:#4ECB80; --good-soft:#0E2C1B;
+  --warn:#E3A94F; --warn-soft:#302410;
+  --on-solid:#0A0E15;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px -16px rgba(0,0,0,.85);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Public Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size:16.5px; line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:1000px; margin:0 auto; padding:0 22px 110px}
+.prose{max-width:66ch}
+h1,h2,h3,h4{font-family:"Chivo", ui-sans-serif, system-ui, sans-serif; margin:0; line-height:1.13; text-wrap:balance; letter-spacing:-.02em; font-weight:700}
+h1{font-size:clamp(1.95rem,5vw,3rem); font-weight:800}
+h2{font-size:clamp(1.4rem,3.2vw,1.95rem)}
+h3{font-size:1.14rem}
+h4{font-size:.95rem}
+p{margin:0}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
+.mono{font-family:"JetBrains Mono", ui-monospace, monospace}
+.eyebrow{font-family:"JetBrains Mono",monospace; font-size:.69rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted)}
+
+/* masthead */
+.mast{background:var(--surface); border-bottom:1px solid var(--line)}
+.mast-in{max-width:1000px; margin:0 auto; padding:44px 22px 34px; display:flex; flex-direction:column; gap:18px}
+.mast h1{max-width:20ch}
+.dek{font-size:1.06rem; color:var(--ink-2); max-width:60ch}
+
+.verdict{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:11px; overflow:hidden}
+.v{background:var(--panel); padding:15px 17px; display:flex; flex-direction:column; gap:2px}
+.v b{font-family:"Chivo",sans-serif; font-size:1.55rem; font-weight:800; letter-spacing:-.035em; font-variant-numeric:tabular-nums; line-height:1.1}
+.v small{font-size:.75rem; color:var(--muted)}
+.v.bad b{color:var(--bad)} .v.good b{color:var(--good)}
+
+/* sections */
+section{padding-top:58px; scroll-margin-top:16px}
+.sh{display:flex; flex-direction:column; gap:9px; margin-bottom:24px; padding-bottom:14px; border-bottom:2px solid var(--ink)}
+.sh .r{display:flex; align-items:baseline; gap:13px; flex-wrap:wrap}
+.sn{font-family:"JetBrains Mono",monospace; font-size:.76rem; color:var(--accent); letter-spacing:.1em; font-weight:500}
+
+.stack{display:flex; flex-direction:column; gap:16px}
+.stack-lg{display:flex; flex-direction:column; gap:26px}
+.g2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:13px; box-shadow:var(--shadow)}
+.flat{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; display:flex; flex-direction:column; gap:9px}
+
+/* status list */
+.status{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:11px; overflow:hidden}
+.st{background:var(--surface); padding:11px 15px; display:flex; gap:12px; align-items:flex-start; font-size:.93rem}
+.st .m{flex:0 0 auto; width:19px; height:19px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:.68rem; font-weight:700; margin-top:2px; font-family:"JetBrains Mono",monospace}
+.st.ok .m{background:var(--good-soft); color:var(--good)}
+.st.no .m{background:var(--bad-soft); color:var(--bad)}
+.st.mid .m{background:var(--warn-soft); color:var(--warn)}
+.st .t{flex:1}
+.st .t b{font-weight:600}
+.st .v2{font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--muted); white-space:nowrap}
+
+/* fix block */
+.fix{background:var(--surface); border:1px solid var(--line); border-radius:13px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column}
+.fix-h{padding:15px 20px; display:flex; gap:13px; align-items:center; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap}
+.fix-n{flex:0 0 auto; width:27px; height:27px; border-radius:8px; background:var(--bad); color:var(--on-solid); font-family:"JetBrains Mono",monospace; font-size:.78rem; font-weight:500; display:flex; align-items:center; justify-content:center}
+.fix.w .fix-n{background:var(--warn)}
+.fix-h .cost{margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:.71rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
+.fix-b{padding:19px 20px; display:flex; flex-direction:column; gap:15px}
+
+.ba{display:grid; grid-template-columns:1fr auto 1fr; gap:11px; align-items:stretch}
+.ba > div{border-radius:9px; padding:11px 13px; display:flex; flex-direction:column; gap:4px; min-width:0}
+.ba .from{background:var(--bad-soft); border:1px solid transparent}
+.ba .to{background:var(--good-soft); border:1px solid transparent}
+.ba .arw{display:flex; align-items:center; color:var(--muted); font-family:"JetBrains Mono",monospace; font-size:.95rem}
+.ba .lb{font-family:"JetBrains Mono",monospace; font-size:.63rem; letter-spacing:.11em; text-transform:uppercase; opacity:.85}
+.ba .from .lb{color:var(--bad)} .ba .to .lb{color:var(--good)}
+.ba .vv{font-family:"JetBrains Mono",monospace; font-size:.86rem; font-weight:500; overflow-wrap:anywhere; color:var(--ink)}
+@media(max-width:520px){ .ba{grid-template-columns:1fr} .ba .arw{transform:rotate(90deg); justify-content:center} }
+
+.path{font-family:"JetBrains Mono",monospace; font-size:.79rem; background:var(--sunk); border-radius:8px; padding:9px 12px; color:var(--ink-2); overflow-wrap:anywhere}
+.path b{color:var(--accent); font-weight:500}
+.pre{background:var(--sunk); border:1px solid var(--line-2); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:11px 13px; font-family:"JetBrains Mono",monospace; font-size:.81rem; line-height:1.68; white-space:pre-wrap; overflow-wrap:anywhere}
+
+.note{border-radius:9px; padding:13px 15px; display:flex; flex-direction:column; gap:5px; font-size:.92rem}
+.note.b{background:var(--bad-soft); border-left:4px solid var(--bad)}
+.note.w{background:var(--warn-soft); border-left:4px solid var(--warn)}
+.note.g{background:var(--good-soft); border-left:4px solid var(--good)}
+.note strong{font-family:"Chivo",sans-serif; font-size:.85rem}
+
+.tw{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:500px; font-size:.89rem}
+th,td{text-align:left; padding:10px 13px; border-bottom:1px solid var(--line); vertical-align:top}
+thead th{background:var(--panel); font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:500; white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right; font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums}
+tr.hi td{background:var(--good-soft)}
+
+ul,ol{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:7px}
+li::marker{color:var(--muted)}
+.bare{list-style:none; padding-left:0}
+.bare li{display:flex; gap:10px}
+.bare .k{flex:0 0 auto; font-family:"JetBrains Mono",monospace; font-size:.77rem; color:var(--accent); font-weight:500; margin-top:3px}
+
+footer{margin-top:62px; padding-top:22px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; display:flex; flex-direction:column; gap:6px}
+@media(max-width:560px){ .shell{padding:0 18px 70px} .mast-in{padding:34px 18px 26px} section{padding-top:44px} .card{padding:17px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="mast">
+  <div class="mast-in">
+    <span class="eyebrow">Astonous Ship &middot; Campaign 869436066 &middot; 19&ndash;25 Aug 2026</span>
+    <h1>$400 kahan gaye, aur ab kya badalna hai</h1>
+    <p class="dek">Poore campaign ke settings check kar liye. <strong>10 me se 7 cheezein tumne bilkul sahi ki thi.</strong> Teen galtiyan hui &mdash; aur unme se ek akeli ne lagbhag saara paisa khaya. Sab theek ho sakta hai, aur bacha hua budget 4 lead ke liye kaafi hai.</p>
+    <div class="verdict">
+      <div class="v bad"><b>$44.52</b><small>Ek click ka daam (hona chahiye $12&ndash;14)</small></div>
+      <div class="v bad"><b>$152.94</b><small>CPM (hona chahiye $50&ndash;70)</small></div>
+      <div class="v"><b>9</b><small>Total clicks</small></div>
+      <div class="v good"><b>1.18%</b><small>Manufacturing ka CTR &mdash; shaandaar</small></div>
+      <div class="v"><b>~$1,600</b><small>Budget abhi bhi bacha hua</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+<section id="check">
+  <div class="sh">
+    <div class="r"><span class="sn">01</span><h2>Poori jaanch &mdash; kya sahi tha, kya galat</h2></div>
+    <p style="color:var(--muted); font-size:.92rem">Har setting jo PDF me dikhi, ek-ek karke.</p>
+  </div>
+
+  <div class="status">
+    <div class="st ok"><span class="m">&#10003;</span><span class="t"><b>Location</b> &mdash; United States, aur "Permanent" pe set. Ye wahi cheez thi jo 95% log galat karte hain. Tune sahi ki.</span><span class="v2">Permanent</span></div>
+    <div class="st ok"><span class="m">&#10003;</span><span class="t"><b>Objective</b> &mdash; Lead generation. Bilkul sahi.</span><span class="v2">Lead gen</span></div>
+    <div class="st ok"><span class="m">&#10003;</span><span class="t"><b>Optimization goal</b> &mdash; Leads.</span><span class="v2">Leads</span></div>
+    <div class="st ok"><span class="m">&#10003;</span><span class="t"><b>Audience Expansion</b> &mdash; tick hata hua tha. Shabaash.</span><span class="v2">OFF</span></div>
+    <div class="st ok"><span class="m">&#10003;</span><span class="t"><b>Audience Network</b> &mdash; Disabled. Ye bhi sahi.</span><span class="v2">Disabled</span></div>
+    <div class="st ok"><span class="m">&#10003;</span><span class="t"><b>Audience size</b> &mdash; 70,000+. Bilkul sahi range me (50k&ndash;300k).</span><span class="v2">70,000+</span></div>
+    <div class="st ok"><span class="m">&#10003;</span><span class="t"><b>Lead form</b> &mdash; ban gaya tha aur ad se sahi linked tha.</span><span class="v2">Linked</span></div>
+    <div class="st ok"><span class="m">&#10003;</span><span class="t"><b>Customer exclusion</b> &mdash; 50+ company ke naam manually exclude kiye (PAGERTEC, Copado, Sockrates...). List upload ke 300 wale chakkar se bach gaye. Ye chalaaki achhi thi.</span><span class="v2">50+ names</span></div>
+    <div class="st no"><span class="m">&times;</span><span class="t"><b>Bid type &mdash; Automated bid.</b> Yahi asli qatil hai. Poori kahani neeche Fix #1 me.</span><span class="v2">Max delivery</span></div>
+    <div class="st no"><span class="m">&times;</span><span class="t"><b>Sirf 1 ad tha.</b> Isliye pata hi nahi chala ki kaunsa message chalta hai.</span><span class="v2">1 ad</span></div>
+    <div class="st mid"><span class="m">!</span><span class="t"><b>Daily budget $100</b> &mdash; audience ke hisaab se bahut zyada. Ye bhi daam badhata hai.</span><span class="v2">$100/day</span></div>
+    <div class="st mid"><span class="m">!</span><span class="t"><b>Member Skills wala block</b> &mdash; ye chhupa hua leak hai. Fix #3 me poora samjhaya hai.</span><span class="v2">9 skills</span></div>
+    <div class="st mid"><span class="m">!</span><span class="t"><b>Industry list</b> &mdash; usme Education, Hospitals, Airlines, Trucking jaisi industries ghusi hui hain jo box hi nahi bhejtin.</span><span class="v2">19 industries</span></div>
+    <div class="st mid"><span class="m">!</span><span class="t"><b>End date nahi hai</b> &mdash; "Run continuously starting 8/19/2026".</span><span class="v2">Continuous</span></div>
+    <div class="st mid"><span class="m">!</span><span class="t"><b>Conversion tracking</b> &mdash; "No conversions added". Insight Tag laga hi nahi.</span><span class="v2">None</span></div>
+  </div>
+
+  <div class="note g" style="margin-top:18px">
+    <strong>Isko theek se samajh</strong>
+    <p>Setup galat nahi tha. Tune saari wo cheezein sahi ki jo beginners galat karte hain &mdash; permanent location, expansion off, audience network off, form linked. Jo teen cheezein reh gayin, wo aisi hain jo guide me maine theek se nahi samjhayi thi. Ye tumhari nahi, meri kami thi.</p>
+  </div>
+</section>
+
+<section id="fixes">
+  <div class="sh">
+    <div class="r"><span class="sn">02</span><h2>Jo badalna hai &mdash; asar ke hisaab se</h2></div>
+    <p style="color:var(--muted); font-size:.92rem">Upar se neeche karna. #1 akela 80% farak laayega.</p>
+  </div>
+
+  <div class="stack-lg">
+
+    <div class="fix">
+      <div class="fix-h"><span class="fix-n">1</span><h3>Bid type badlo &mdash; Automated se Cost cap</h3><span class="cost">Sabse bada nuksan</span></div>
+      <div class="fix-b">
+        <div class="ba">
+          <div class="from"><span class="lb">Abhi</span><span class="vv">Maximum delivery
+(Automated bid)</span></div>
+          <div class="arw">&rarr;</div>
+          <div class="to"><span class="lb">Karna hai</span><span class="vv">Cost cap
+$120 per lead</span></div>
+        </div>
+        <div class="path"><b>Edit</b> &rarr; <b>Budget and schedule</b> &rarr; <b>Bidding strategy</b> &rarr; <b>Cost cap</b> chuno &rarr; box me <b>120</b> likho</div>
+
+        <p><strong>Ye hua kya tha.</strong> "Maximum delivery" LinkedIn se ye kehta hai: <em>"Mera poora budget kharch karo, daam jo bhi ho."</em> LinkedIn ne wahi kiya. Usne har impression ke liye jitna maanga gaya utna de diya &mdash; kyunki tumne koi limit hi nahi lagayi thi.</p>
+
+        <div class="pre">$400.71  /  2,620 impressions  x 1000  =  $152.94 CPM
+Normal hona chahiye tha             =  $50-70 CPM
+
+$400.71  /  9 clicks                =  $44.52 per click
+Normal hona chahiye tha             =  $12-14 per click</div>
+
+        <p>Yaani har click pe lagbhag <strong>$31 extra</strong> gaya. 9 clicks x $31 = <strong>$280 sirf isi ek setting me barbaad.</strong> $400 me se.</p>
+
+        <p><strong>"Cost cap" karta kya hai.</strong> Ye LinkedIn se kehta hai: <em>"Ek lead $120 se mehngi mat karna."</em> LinkedIn phir sirf wahi impressions kharidta hai jo is daam me fit hote hain. Control tumhare haath me aa jaata hai.</p>
+
+        <div class="note w">
+          <strong>Ek galti maine ki thi &mdash; sudhaar</strong>
+          <p>Meri pehli guide me likha tha "Manual bidding chuno". PDF me dikh raha hai ki Lead generation objective me LinkedIn ab sirf do option deta hai: <em>Maximum delivery</em> aur <em>Cost cap</em>. Manual hai hi nahi. <strong>Cost cap hi uska naya naam hai</strong> &mdash; wahi chunna.</p>
+        </div>
+        <div class="note b">
+          <strong>3 din baad ye check karna</strong>
+          <p>Cost cap bahut kam rakhne se ad chalna hi band ho sakta hai. Agar 3 din me $30 se kam kharch hua ho, toh cost cap <strong>$120 se $150</strong> kar do. Agar phir bhi na chale, <strong>$180</strong>. Ek baar me itna hi badhana.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fix">
+      <div class="fix-h"><span class="fix-n">2</span><h3>Daily budget aadha karo</h3><span class="cost">Ulta lagta hai, par sahi hai</span></div>
+      <div class="fix-b">
+        <div class="ba">
+          <div class="from"><span class="lb">Abhi</span><span class="vv">$100.00 / day</span></div>
+          <div class="arw">&rarr;</div>
+          <div class="to"><span class="lb">Karna hai</span><span class="vv">$50.00 / day</span></div>
+        </div>
+        <div class="path"><b>Edit</b> &rarr; <b>Budget and schedule</b> &rarr; <b>Daily budget</b> &rarr; <b>50</b></div>
+
+        <p><strong>Budget kam karne se lead badhengi?</strong> Haan, is haalat me. Samajh:</p>
+        <p>70,000 logon ki audience me rozana $100 thoosne ke liye LinkedIn ko bar-bar mehngi bid lagani padti hai. Audience chhoti hai, paisa zyada hai &mdash; toh daam upar chala jaata hai.</p>
+
+        <div class="note b">
+          <strong>Iska sabse pakka saboot tumhare hi data me hai</strong>
+          <p>Daily budget <strong>$100</strong> tha. 7 din me kharch hua <strong>$400.71</strong> &mdash; yaani <strong>$57 per din</strong>. LinkedIn poora $100 kharch hi nahi kar paaya. Matlab audience itni maang hi nahi rakhti thi. Wo $100 tak pahunchne ki koshish me daam chadhata raha, aur phir bhi na pahuncha.</p>
+        </div>
+        <p>$50/day pe wo dabaav khatam. Sasti impressions milengi, aur bacha hua $1,600 lagbhag 32 din chalega &mdash; jo lead aane ke liye kaafi waqt hai.</p>
+      </div>
+    </div>
+
+    <div class="fix">
+      <div class="fix-h"><span class="fix-n">3</span><h3>Member Skills wala block poora hata do</h3><span class="cost">Chhupa hua leak</span></div>
+      <div class="fix-b">
+        <div class="ba">
+          <div class="from"><span class="lb">Abhi</span><span class="vv">AND Member Skills:
+Salesforce.com,
+Salesforce Administration,
++7 aur</span></div>
+          <div class="arw">&rarr;</div>
+          <div class="to"><span class="lb">Karna hai</span><span class="vv">Poora block
+delete</span></div>
+        </div>
+        <div class="path"><b>Edit</b> &rarr; <b>Audience</b> &rarr; teesra "AND also have ANY" block &rarr; pencil icon &rarr; saare skills hatao</div>
+
+        <p><strong>Ye sabse zaroori hissa hai, dhyan se padh.</strong></p>
+        <p>Ek sawaal: apni LinkedIn profile pe "Salesforce.com" ko <em>skill</em> me kaun likhta hai?</p>
+        <p>Consultants likhte hain. IT wale likhte hain. Jinko Salesforce ka kaam dhoondhna hota hai wo likhte hain.</p>
+        <p><strong>Manufacturing company ka Director of Operations nahi likhta.</strong> Wo Salesforce <em>use</em> karta hai &mdash; par apni skill list me "Leadership", "Supply Chain", "Operations Management" likhta hai. Salesforce uske liye ek software hai, pehchaan nahi.</p>
+        <p>Toh is block ne kya kiya? Tumhare asli customer &mdash; ops walon &mdash; ko <strong>chhaan ke bahar kar diya</strong>, aur consultants ko andar bhar diya.</p>
+
+        <div class="note b">
+          <strong>Data isi baat ko confirm karta hai</strong>
+          <p>Audience ke segments dikha rahe the: <strong>Information Technology 25%</strong>, <strong>Business Development 22%</strong>. Aur delivery report me: <strong>Business Consulting 23.89%</strong> aur <strong>Technology/Internet 19.89%</strong> impressions &mdash; dono ke clicks "below reporting minimum", yaani lagbhag zero.</p>
+          <p>Aur Manufacturing? Sirf <strong>12.9% impressions</strong> mile &mdash; par <strong>44.44% clicks</strong> wahin se aaye, <strong>1.18% CTR</strong> pe. Ye LinkedIn ke average (0.44%) se lagbhag <strong>teen guna</strong> hai.</p>
+        </div>
+
+        <p><strong>Iska matlab saaf hai:</strong> tumhara ad ekdum sahi hai. Wo sahi logon tak pahunch hi nahi raha tha. Skills block hatane se Job Title + Industry bachega &mdash; aur wahi asli ops log hain jinko dard hota hai.</p>
+      </div>
+    </div>
+
+    <div class="fix">
+      <div class="fix-h"><span class="fix-n">4</span><h3>1 ad se 3 ad karo</h3><span class="cost">LinkedIn khud keh raha hai</span></div>
+      <div class="fix-b">
+        <div class="ba">
+          <div class="from"><span class="lb">Abhi</span><span class="vv">Ad_1_18Aug2026
+(akela)</span></div>
+          <div class="arw">&rarr;</div>
+          <div class="to"><span class="lb">Karna hai</span><span class="vv">3 ads, ek hi
+form se linked</span></div>
+        </div>
+        <p>Tumhare screen pe LinkedIn ka apna message tha: <em>"Create 5 ads to improve performance &mdash; advertisers see a +20% or greater improvement in CTR."</em> 5 ki zaroorat nahi, <strong>3 kaafi hai.</strong></p>
+        <p>Jo ad chal raha tha uska headline theek hai &mdash; <em>"Print FedEx, UPS &amp; USPS labels without leaving Salesforce"</em>. Usko rehne do (Ad A). Do aur bana do:</p>
+        <div class="pre">Ad B - Headline:
+Compare every carrier rate before you print the label
+
+Ad C - Headline:
+The highest-rated shipping app on the AppExchange</div>
+        <p>Poora text meri pehli guide (Part 7) me likha hai &mdash; copy-paste kar lena. Photo teeno me wahi rakhna, sirf likha hua text badalna.</p>
+      </div>
+    </div>
+
+    <div class="fix w">
+      <div class="fix-h"><span class="fix-n">5</span><h3>Industry list saaf karo</h3><span class="cost">Chhota par aasan faayda</span></div>
+      <div class="fix-b">
+        <p>19 industries me se kuch aisi hain jo <strong>box bhejti hi nahi</strong>, aur kuch jo <strong>khud carrier hain</strong> &mdash; unko Astonous Ship ki zaroorat hi nahi.</p>
+        <div class="ba">
+          <div class="from"><span class="lb">Ye hatao</span><span class="vv">Education
+Hospitals and Health Care
+Financial Services
+Consumer Goods Rental
+Airlines and Aviation
+Retail Pharmacies
+Truck Transportation
+Freight and Package Transportation
+Warehousing and Storage</span></div>
+          <div class="arw">&rarr;</div>
+          <div class="to"><span class="lb">Ye rakho</span><span class="vv">Manufacturing
+Automation Machinery Mfg
+Pharmaceutical Mfg
+Aviation/Aerospace Component Mfg
+Accessible Hardware Mfg
+Wholesale
+Retail
+Retail Apparel and Fashion
+Retail Health and Personal Care
+Food and Beverage Services</span></div>
+        </div>
+        <div class="note w">
+          <strong>Airlines aur Trucking kyun hataye</strong>
+          <p>Ye khud carrier hain &mdash; ye <em>saaman dhoti</em> hain, <em>bhejti</em> nahi. FedEx ko FedEx ka label banane wala app nahi chahiye. Education aur Hospitals bhi parcel nahi bhejte. Financial Services toh bilkul nahi.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fix w">
+      <div class="fix-h"><span class="fix-n">6</span><h3>End date lagao</h3><span class="cost">Safety lock</span></div>
+      <div class="fix-b">
+        <div class="ba">
+          <div class="from"><span class="lb">Abhi</span><span class="vv">Run continuously
+starting 8/19/2026</span></div>
+          <div class="arw">&rarr;</div>
+          <div class="to"><span class="lb">Karna hai</span><span class="vv">End date =
+relaunch + 30 din</span></div>
+        </div>
+        <p>Lifetime budget $2,000 laga hua hai, toh bada khatra nahi hai. Par end date lagane se tum <em>jaante</em> ho ki campaign kab khatam hoga, aur review karne ki ek pakki date mil jaati hai.</p>
+      </div>
+    </div>
+
+    <div class="fix w">
+      <div class="fix-h"><span class="fix-n">7</span><h3>Insight Tag lagwa lo</h3><span class="cost">Agle mahine ke liye</span></div>
+      <div class="fix-b">
+        <p>Screen pe likha tha <em>"No conversions added"</em> &mdash; matlab website pe Insight Tag laga hi nahi. Is campaign ke liye zaroori nahi hai, par jis din lagega usi din se astonous.com pe aane wale log jama hone lagenge, aur unko dobara ad dikhana <strong>aadhe daam</strong> me padta hai.</p>
+        <div class="path"><b>Analyze</b> &rarr; <b>Insight tag</b> &rarr; <b>Install my Insight Tag</b> &rarr; code copy karke website wale ko de do</div>
+        <p>Ye aaj hi kar de &mdash; 10 minute ka kaam hai aur agle mahine bahut kaam aayega.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="math">
+  <div class="sh">
+    <div class="r"><span class="sn">03</span><h2>Kya 4 lead milengi? Hisaab dekh lo</h2></div>
+    <p style="color:var(--muted); font-size:.92rem">Bacha hua budget: lagbhag $1,600 ($2,000 me se $400.71 kharch)</p>
+  </div>
+
+  <div class="stack">
+    <p class="prose">Teen halat maan ke chalte hain &mdash; achhi, theek-thaak, aur kharab. Sabse kharab wali bhi target paar kar rahi hai.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Halat</th><th class="n">CPM</th><th class="n">Impressions</th><th class="n">CTR</th><th class="n">Clicks</th><th class="n">Form bhare</th><th class="n">Leads</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Kharab</strong> &mdash; sirf aadha sudhaar</td><td class="n">$130</td><td class="n">12,300</td><td class="n">0.50%</td><td class="n">61</td><td class="n">8%</td><td class="n"><strong>4.9</strong></td></tr>
+          <tr class="hi"><td><strong>Theek-thaak</strong> &mdash; saare fix lagu</td><td class="n">$110</td><td class="n">14,500</td><td class="n">0.60%</td><td class="n">87</td><td class="n">10%</td><td class="n"><strong>8.7</strong></td></tr>
+          <tr><td><strong>Achhi</strong> &mdash; Manufacturing wala CTR mila</td><td class="n">$80</td><td class="n">20,000</td><td class="n">0.80%</td><td class="n">160</td><td class="n">13%</td><td class="n"><strong>20.8</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note g">
+      <strong>Target 4 hai. Sabse kharab halat me bhi 4.9 aa rahi hai.</strong>
+      <p>Aur ek aur cheez &mdash; LinkedIn ka <em>apna</em> forecast (tumhare hi screenshot me) keh raha tha: cost per lead <strong>$124.59 &ndash; $146.48</strong>. $1,600 ko $135 se baanto toh lagbhag <strong>12 leads</strong>. Wo forecast <em>bina</em> kisi fix ke tha. Fix ke baad ye behtar hi hoga.</p>
+    </div>
+
+    <div class="note w">
+      <strong>Par ye guarantee nahi hai</strong>
+      <p>Ye anumaan hain, waada nahi. Asli number alag aa sakta hai. Sahi tareeka ye hai: relaunch ke 5 din baad asli CPM aur CTR dekho, aur usi hisaab se ye table dobara bana lo. Number galat nikle toh plan badalna hai, target nahi.</p>
+    </div>
+
+    <div class="flat">
+      <h4>Ek baat jo pichhli baar samajh nahi aayi thi</h4>
+      <p style="font-size:.93rem">Purane campaign ne 9 clicks diye the. 13% form-completion pe 9 clicks se expected leads = <strong>1.17</strong>. Aur agar sab kuch bilkul sahi chal raha hota, tab bhi 9 clicks se <strong>zero</strong> lead aane ka chance <strong>29%</strong> hota.</p>
+      <p style="font-size:.93rem">Yaani campaign pehli lead aane se <em>pehle</em> hi band ho gaya. "0 leads" kabhi problem thi hi nahi &mdash; problem ye thi ki $400 me sirf 9 click mile.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sh">
+    <div class="r"><span class="sn">04</span><h2>Relaunch &mdash; kis din kya karna hai</h2></div>
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <h3>Aaj &mdash; lagbhag 1 ghanta</h3>
+      <ul class="bare">
+        <li><span class="k">1</span><span>Fix #1 &mdash; Bid type <strong>Cost cap $120</strong></span></li>
+        <li><span class="k">2</span><span>Fix #2 &mdash; Daily budget <strong>$50</strong></span></li>
+        <li><span class="k">3</span><span>Fix #3 &mdash; <strong>Member Skills block delete</strong></span></li>
+        <li><span class="k">4</span><span>Fix #5 &mdash; 9 galat industries hatao</span></li>
+        <li><span class="k">5</span><span>Fix #6 &mdash; End date lagao (aaj + 30 din)</span></li>
+        <li><span class="k">6</span><span>Audience size check karo &mdash; <strong>50,000 se upar honi chahiye</strong>. Skills hatane ke baad ye badh jaayegi, ye theek hai.</span></li>
+        <li><span class="k">7</span><span>Fix #4 &mdash; Ad B aur Ad C bana do (pehli guide, Part 7 se text)</span></li>
+        <li><span class="k">8</span><span><strong>Reactivate ad set</strong> dabao</span></li>
+      </ul>
+      <div class="note w"><strong>Ye ek galti mat karna</strong><p>Saare fix <em>ek saath</em> karke phir launch karna. Aaj ek, kal doosra &mdash; aisa mat karna. Har badlaav pe LinkedIn dobara zero se seekhna shuru karta hai, aur tumhara paisa usi seekhne me chala jaata hai.</p></div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Kab</th><th>Kya dekhna</th><th>Kya karna</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Din 1&ndash;4</strong></td><td>Bas itna ki ad <span class="mono">Active</span> hai aur paisa kharch ho raha hai</td><td><strong>Kuch mat chhedna.</strong> Chahe numbers kitne bhi bure lagein.</td></tr>
+          <tr><td><strong>Din 3</strong></td><td>Total spend</td><td>$30 se kam hai? &rarr; Cost cap $120 se $150 karo. Bas itna.</td></tr>
+          <tr><td><strong>Din 5</strong></td><td>CPM aur CPC</td><td>CPM abhi bhi $130+ hai? &rarr; daily budget $50 se $35 karo.</td></tr>
+          <tr><td><strong>Din 7</strong></td><td>Teeno ad ka CTR</td><td>Sabse kharab ad ko pause karo (agar uske 1,000+ impressions ho gaye hain).</td></tr>
+          <tr><td><strong>Din 10</strong></td><td>Demographics &rarr; Industry</td><td>Jis industry pe paisa gaya par click zero &mdash; usko Exclude me daal do.</td></tr>
+          <tr><td><strong>Din 14</strong></td><td>Leads</td><td>2 ya zyada? &rarr; sahi raaste pe ho. 0 hai? &rarr; neeche wala box padho.</td></tr>
+          <tr><td><strong>Din 30</strong></td><td>Sab kuch</td><td>Founder ko report, aur agle mahine ka faisla.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flat">
+      <h4>Agar din 14 tak 0 lead ho</h4>
+      <p style="font-size:.93rem">Pehle <strong>clicks</strong> ginna, leads nahi. Agar 30+ clicks aa chuke hain aur lead 0 hai &mdash; tab form ki problem hai: dono custom sawaal hata do. Agar clicks 30 se kam hain &mdash; toh abhi tak sample hi chhota hai, aur intezaar karna sahi hai. Ye farak samajhna sabse zaroori hai.</p>
+    </div>
+  </div>
+</section>
+
+<section id="founder">
+  <div class="sh">
+    <div class="r"><span class="sn">05</span><h2>Founder ko kya bolna hai</h2></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <h3>Message &mdash; jaisa hai waisa bhej dena</h3>
+      <div class="pre">Sir, pehle round ka analysis ho gaya.
+
+$400 kharch hue, 0 lead. Wajah mil gayi:
+bidding "Automated" pe chhut gayi thi, jisse
+ek click $44 ka pad raha tha -- normal $12
+hota hai. Us daam pe $400 me sirf 9 click
+mile, aur 9 click se lead aana statistically
+possible hi nahi tha.
+
+Ek achhi cheez bhi mili: Manufacturing wale
+logon ka CTR 1.18% raha -- LinkedIn ke
+average se 3 guna zyada. Matlab message
+sahi hai, wo sirf sahi log tak pahunch nahi
+raha tha.
+
+7 setting theek kar raha hun. Bacha hua
+$1,600 hai. Kharab se kharab hisaab me bhi
+5 lead banti hain, target 4 hai.
+
+Har Monday update bhejta rahunga.</div>
+    </div>
+    <div class="card">
+      <h3>Agar wo naraz hon</h3>
+      <p style="font-size:.94rem">Bachav mat karna. Teen baatein seedhi bol dena:</p>
+      <ul style="font-size:.94rem">
+        <li><strong>$400 barbaad nahi gaye.</strong> Unse pata chala ki Manufacturing 3x average pe click karta hai. Ye jaankari kahin se kharidi nahi ja sakti thi.</li>
+        <li><strong>Galti pakadi ja chuki hai</strong> aur wo ek setting hai, koi badi kharabi nahi.</li>
+        <li><strong>Budget ka 80% abhi bacha hai.</strong> Asli test ab shuru hoga.</li>
+      </ul>
+      <p style="font-size:.94rem; margin-top:4px">Aur agar wo poochein "pehli baar me hi kyun nahi hua" &mdash; sach bol dena: pehla LinkedIn campaign kisi ka bhi perfect nahi hota. Isi liye poora budget ek saath nahi lagate.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Astonous Ship &mdash; Campaign 869436066 ki jaanch aur sudhaar ki list.</strong> 19&ndash;25 Aug 2026 ke data aur settings ke screenshots par aadharit.</p>
+  <p>CPM, CTR aur cost-per-lead ke saare number anumaan hain, guarantee nahi. Relaunch ke 5 din baad asli data se dobara check karna.</p>
+</footer>
+
+</div>
