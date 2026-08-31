@@ -1,0 +1,553 @@
+<title>ZapBills SEO Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap">
+
+<style>
+:root{
+  --ground:#F5F7F2;
+  --surface:#FFFFFF;
+  --stripe:#F0F4EC;
+  --ink:#161C18;
+  --ink-2:#3A443D;
+  --muted:#67736A;
+  --rule:#D6DED2;
+  --rule-soft:#E5EBE1;
+  --accent:#1D5C48;
+  --accent-ink:#123B2E;
+  --accent-soft:#DDEBE3;
+  --on-accent:#F5F7F2;
+  --crit:#A32B21;
+  --crit-soft:#F6E2E0;
+  --warn:#8C6212;
+  --warn-soft:#F5EBD6;
+  --calm:#3A5E86;
+  --calm-soft:#E2EAF3;
+  --shadow:0 1px 2px rgba(22,28,24,.05), 0 8px 24px -18px rgba(22,28,24,.4);
+  --maxw:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#101410;
+    --surface:#171D18;
+    --stripe:#1B221C;
+    --ink:#E7EDE6;
+    --ink-2:#C2CCC1;
+    --muted:#93A093;
+    --rule:#2B342C;
+    --rule-soft:#222A23;
+    --accent:#74CFA8;
+    --accent-ink:#A6E3C8;
+    --accent-soft:#1B2E27;
+    --on-accent:#101410;
+    --crit:#EE8B80;
+    --crit-soft:#33201E;
+    --warn:#D9A845;
+    --warn-soft:#2E2718;
+    --calm:#8DB3DC;
+    --calm-soft:#1B2531;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -20px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#101410;
+  --surface:#171D18;
+  --stripe:#1B221C;
+  --ink:#E7EDE6;
+  --ink-2:#C2CCC1;
+  --muted:#93A093;
+  --rule:#2B342C;
+  --rule-soft:#222A23;
+  --accent:#74CFA8;
+  --accent-ink:#A6E3C8;
+  --accent-soft:#1B2E27;
+    --on-accent:#101410;
+  --crit:#EE8B80;
+  --crit-soft:#33201E;
+  --warn:#D9A845;
+  --warn-soft:#2E2718;
+  --calm:#8DB3DC;
+  --calm-soft:#1B2531;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -20px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- masthead ---------- */
+.masthead{border-bottom:1px solid var(--rule);background:var(--surface)}
+.masthead .wrap{padding-top:40px;padding-bottom:28px}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 14px;
+}
+h1{
+  font-family:"Newsreader",Georgia,serif;
+  font-weight:500;font-size:clamp(34px,5vw,52px);line-height:1.06;
+  letter-spacing:-.015em;margin:0;text-wrap:balance;color:var(--ink);
+}
+h1 em{font-style:italic;color:var(--accent-ink)}
+.dek{max-width:62ch;color:var(--ink-2);margin:16px 0 0;font-size:17px}
+.factbar{
+  display:flex;flex-wrap:wrap;gap:0 32px;margin-top:26px;padding-top:18px;
+  border-top:1px solid var(--rule-soft);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;
+  letter-spacing:.05em;color:var(--muted);text-transform:uppercase;
+}
+.factbar b{display:block;color:var(--ink);font-weight:500;letter-spacing:.02em;text-transform:none;font-size:13px}
+.factbar div{padding:4px 0}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:250px 1fr;gap:48px;align-items:start;padding:40px 0 96px}
+@media (max-width:900px){.shell{grid-template-columns:1fr;gap:28px;padding-top:24px}}
+
+.rail{position:sticky;top:20px}
+@media (max-width:900px){.rail{position:static}}
+.rail h2{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin:0 0 12px;
+}
+.meter{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:16px;margin-bottom:24px}
+.meter .count{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1}
+.meter .count span{color:var(--muted);font-size:14px;font-weight:400}
+.bar{height:5px;background:var(--rule-soft);border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s ease}
+.meter .sub{font-size:12px;color:var(--muted);margin-top:10px}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.filters button, .ghost{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;padding:6px 10px;border-radius:3px;cursor:pointer;
+  border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);
+}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+.toc{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid var(--rule-soft)}
+.toc li{border-bottom:1px solid var(--rule-soft)}
+.toc a{
+  display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+  padding:9px 2px;text-decoration:none;color:var(--ink-2);font-size:13.5px;line-height:1.3;
+}
+.toc a:hover{color:var(--accent)}
+.toc .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- findings ---------- */
+.findings{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:3px;padding:24px 26px;margin-bottom:44px;box-shadow:var(--shadow)}
+.findings h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
+.findings .note{font-size:13.5px;color:var(--muted);margin:0 0 18px;max-width:70ch}
+.findings ol{margin:0;padding:0;list-style:none;counter-reset:f}
+.findings li{counter-increment:f;padding:13px 0 13px 34px;border-top:1px solid var(--rule-soft);position:relative;font-size:14.5px;color:var(--ink-2);max-width:78ch}
+.findings li::before{
+  content:counter(f);position:absolute;left:0;top:13px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;font-weight:600;
+  color:var(--accent);border:1px solid var(--rule);border-radius:2px;
+  width:20px;height:20px;display:grid;place-items:center;background:var(--ground);
+}
+.findings li b{color:var(--ink);font-weight:600}
+.findings code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;background:var(--stripe);padding:1px 5px;border-radius:2px;border:1px solid var(--rule-soft)}
+
+/* ---------- sections ---------- */
+.section{margin-bottom:46px;scroll-margin-top:16px}
+.section-head{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.section-head h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:28px;margin:0;letter-spacing:-.015em}
+.section-head .code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.section-note{font-size:14px;color:var(--muted);margin:12px 0 4px;max-width:76ch}
+
+.rows{border-top:1px solid var(--rule)}
+.row{
+  display:grid;grid-template-columns:26px 1fr 168px;gap:0 14px;align-items:start;
+  padding:14px 12px 14px 10px;border-bottom:1px solid var(--rule-soft);
+}
+.row:nth-child(even){background:var(--stripe)}
+.row.done .t{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.row.done .d{color:var(--muted);opacity:.75}
+.row input[type=checkbox]{
+  appearance:none;width:17px;height:17px;margin:3px 0 0;border:1.5px solid var(--muted);
+  border-radius:3px;cursor:pointer;background:var(--surface);display:grid;place-items:center;flex:none;
+}
+.row input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.row input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:2px solid var(--on-accent);border-bottom:2px solid var(--on-accent);transform:rotate(-45deg) translate(1px,-1px)}
+.row .t{font-size:15px;font-weight:500;color:var(--ink);line-height:1.42;cursor:pointer;display:block}
+.row .d{font-size:13.5px;color:var(--ink-2);margin-top:5px;max-width:72ch;line-height:1.5}
+.row .d code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;background:var(--surface);border:1px solid var(--rule-soft);padding:1px 4px;border-radius:2px}
+.row:nth-child(even) .d code{background:var(--ground)}
+.meta{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;padding-top:2px}
+@media (max-width:720px){
+  .row{grid-template-columns:26px 1fr}
+  .meta{grid-column:2;justify-content:flex-start;padding-top:9px}
+  .row .d{max-width:none}
+}
+.chip{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:2px;
+  border:1px solid transparent;white-space:nowrap;line-height:1.5;
+}
+.p0{background:var(--crit-soft);color:var(--crit);border-color:var(--crit)}
+.p1{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.p2{background:var(--rule-soft);color:var(--muted);border-color:var(--rule)}
+.tag-seo{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+.tag-cvr{background:var(--calm-soft);color:var(--calm);border-color:var(--calm)}
+.eff{background:transparent;color:var(--muted);border-color:var(--rule)}
+
+/* ---------- plan ---------- */
+.plan{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:26px;margin-top:8px;box-shadow:var(--shadow)}
+.plan h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:26px;margin:0 0 6px;letter-spacing:-.015em}
+.plan > p{color:var(--muted);font-size:14px;margin:0 0 22px;max-width:72ch}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:1px solid var(--rule-soft)}
+.week{padding:18px 20px 18px 0;border-top:0}
+.week + .week{border-left:1px solid var(--rule-soft);padding-left:20px}
+@media (max-width:760px){.week + .week{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0}}
+.week h3{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 4px;font-weight:600}
+.week p.goal{font-family:"Newsreader",Georgia,serif;font-size:17px;color:var(--ink);margin:0 0 10px;line-height:1.25}
+.week ul{margin:0;padding-left:16px;font-size:13.5px;color:var(--ink-2)}
+.week li{margin-bottom:5px}
+
+footer{border-top:1px solid var(--rule);margin-top:56px;padding:22px 0 60px;font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 6px;max-width:80ch}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">On-page SEO &amp; conversion audit</p>
+    <h1>ZapBills, line by line &mdash; <em>what to fix, in what order</em></h1>
+    <p class="dek">A working checklist for zapbills.com, grouped by page and ranked by the impact each fix has on rankings and on demo requests. Tick items as you go; progress is saved in this browser.</p>
+    <div class="factbar">
+      <div>Property<b>zapbills.com</b></div>
+      <div>Category<b>Salesforce-native billing &amp; payments</b></div>
+      <div>Audit date<b>31 Aug 2026</b></div>
+      <div>Method<b>SERP + index evidence</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="shell">
+    <aside class="rail">
+      <div class="meter">
+        <div class="count" id="count">0 <span>/ 0 done</span></div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="sub" id="p0left">&nbsp;</div>
+      </div>
+      <h2>Show</h2>
+      <div class="filters">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="0" aria-pressed="false">P0</button>
+        <button type="button" data-filter="1" aria-pressed="false">P0+P1</button>
+      </div>
+      <h2>Pages</h2>
+      <ul class="toc" id="toc"></ul>
+      <button type="button" class="ghost" id="reset">Reset progress</button>
+    </aside>
+
+    <main>
+      <section class="findings">
+        <h2>What the index already tells us</h2>
+        <p class="note">I could not crawl the live pages from this environment &mdash; outbound requests to zapbills.com are blocked by the network policy here. Everything below comes from what search engines have indexed and from the competitive SERPs, so treat page-level statements marked <em>verify</em> as the first thing you confirm in the browser. It does not weaken the checklist: the biggest problems are visible from the outside.</p>
+        <ol>
+          <li><b>Your homepage title is live and reasonable.</b> It currently reads <code>ZapBills | Salesforce-Native Billing &amp; Payment App</code> &mdash; 49 characters, no truncation, category words present. It leads with the brand, which is the one thing nobody is searching for yet.</li>
+          <li><b>Effectively one URL is indexed.</b> Brand and <code>site:</code> queries surface the homepage and nothing else. Whatever the navigation shows, search engines have a single page to rank &mdash; so a single page is carrying every keyword you could ever win. This is the ceiling, and item A2 is the fix.</li>
+          <li><b>Your brand SERP is contested.</b> Queries for &ldquo;ZapBills&rdquo; return <code>zap-bill.com</code> (an unrelated invoice generator with dozens of indexed long-tail pages), a &ldquo;Zapbill POS&rdquo; Android app, and Zapier noise. You do not fully own your own name.</li>
+          <li><b>The listicles that rank for your money terms do not mention you.</b> Salesforce&rsquo;s own billing-software page, sfapps.info&rsquo;s invoicing roundup and Chargent&rsquo;s comparison posts rank for the terms your buyers use, and name Chargent, Blackthorn, FinDock, Asperato, Linvio and JustOn. Getting into those lists is faster than outranking them.</li>
+          <li><b>You already own strong differentiators and under-use them.</b> 100% native with no sync layer, free installation and configuration, two-day settlement, multi-currency with local tax handling, cards/UPI/wallets, no contracts. Most of these appear as claims in body copy rather than as proof in headings, titles and CTAs.</li>
+        </ol>
+      </section>
+
+      <div id="sections"></div>
+
+      <section class="plan">
+        <h2>Thirty days, in order</h2>
+        <p>If you only sequence one thing, sequence this. Each week ends with something measurable rather than something shipped.</p>
+        <div class="weeks">
+          <div class="week">
+            <h3>Week 1</h3>
+            <p class="goal">Stop losing what you already earn</p>
+            <ul>
+              <li>Confirm index coverage in Search Console</li>
+              <li>Homepage title, meta, single H1</li>
+              <li>Consolidate to one primary CTA</li>
+              <li>Fix mobile above-the-fold and tap targets</li>
+              <li>Set up conversion events in GA4</li>
+            </ul>
+          </div>
+          <div class="week">
+            <h3>Week 2</h3>
+            <p class="goal">Make the homepage carry its weight</p>
+            <ul>
+              <li>Add &ldquo;how it works in Salesforce&rdquo; with real screenshots</li>
+              <li>Move proof above the fold</li>
+              <li>Ship the FAQ block</li>
+              <li>Image compression, alt text, CWV pass</li>
+            </ul>
+          </div>
+          <div class="week">
+            <h3>Week 3</h3>
+            <p class="goal">Build the URLs you are missing</p>
+            <ul>
+              <li>Pricing page live</li>
+              <li>Four feature pages, one keyword each</li>
+              <li>Internal link map and footer rebuild</li>
+              <li>Sitemap resubmitted</li>
+            </ul>
+          </div>
+          <div class="week">
+            <h3>Week 4</h3>
+            <p class="goal">Get in front of buyers already deciding</p>
+            <ul>
+              <li>Three comparison pages</li>
+              <li>AppExchange listing complete + review push</li>
+              <li>G2 and Capterra profiles claimed</li>
+              <li>Baseline the numbers you will judge month two on</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>How to read the tags.</b> <b>P0</b> is revenue or visibility you are losing right now. <b>P1</b> is meaningful compounding gain. <b>P2</b> is polish worth doing once the first two are clear. <b>SEO</b> affects what you rank for; <b>CVR</b> affects what share of visitors book a demo; many items are both. <b>S/M/L</b> is rough build effort, not importance.</p>
+        <p>Progress is stored in this browser only. Sources for the verified findings: Google index and SERP results for zapbills.com, appexchange.salesforce.com, sfapps.info and salesforce.com category pages, retrieved 31 Aug 2026.</p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+{
+  id:"a", code:"Section A", title:"Site-wide foundations",
+  note:"Do these before any page-level work. Every item below caps the return on everything that follows it — a perfect title tag on an unindexed URL earns nothing.",
+  items:[
+    {p:0,tags:["SEO"],e:"S",t:"Get the real index count from Search Console, not from your sitemap",d:"Pages report → record Indexed vs Not indexed and the reason for each exclusion. External evidence says roughly one URL is indexed. Confirm the number before you argue about anything else."},
+    {p:0,tags:["SEO"],e:"L",t:"Split the site into real URLs, one per search intent",d:"Anchor sections like <code>/#features</code> cannot rank independently, cannot be linked to by others, and cannot carry their own title. Ship <code>/features/</code>, <code>/how-it-works/</code>, <code>/pricing/</code>, <code>/use-cases/&hellip;</code>, <code>/vs/&hellip;</code>. This is the single highest-value item in the whole audit."},
+    {p:0,tags:["SEO"],e:"M",t:"Confirm content is in the server-rendered HTML",d:"View source, not the DevTools element inspector. If your H1 and body copy only exist inside the JS bundle, use Search Console’s URL Inspection → View crawled page to see what Google actually got. Render-blocked copy ranks for nothing."},
+    {p:0,tags:["SEO"],e:"S",t:"robots.txt is present, has no blanket Disallow, and names the sitemap",d:"Check <code>/robots.txt</code> loads with a 200. A stray <code>Disallow: /</code> left over from staging is the most common cause of a one-page index."},
+    {p:0,tags:["SEO"],e:"S",t:"Ship an XML sitemap with only canonical, 200-status URLs, and submit it",d:"No redirects, no 404s, no noindex URLs inside it. Resubmit each time you add pages in Section C through F."},
+    {p:0,tags:["SEO"],e:"S",t:"One canonical host; everything else 301s to it",d:"Test all four of http/https and www/non-www. Add a self-referencing <code>rel=canonical</code> on every page. Duplicate hosts split your already-thin authority."},
+    {p:0,tags:["SEO"],e:"S",t:"Audit every page for a stray noindex or nofollow",d:"Check the meta robots tag and the X-Robots-Tag response header. Staging defaults survive launches more often than anyone expects."},
+    {p:0,tags:["SEO","CVR"],e:"M",t:"Core Web Vitals on mobile: LCP under 2.5s, INP under 200ms, CLS under 0.1",d:"Run PageSpeed Insights on mobile and use field data if you have it. Your LCP element is almost certainly the hero image or an embedded video — preload it, size it, and stop lazy-loading it."},
+    {p:0,tags:["SEO"],e:"M",t:"Claim your own brand SERP",d:"“ZapBills” currently returns zap-bill.com, a Zapbill POS app and Zapier results. Standardise the spelling everywhere as one word, add Organization schema with <code>sameAs</code> pointing to your AppExchange listing, LinkedIn and parent brand, and build enough consistent citations that the knowledge panel resolves to you."},
+    {p:1,tags:["SEO"],e:"M",t:"Add Organization and SoftwareApplication structured data",d:"Use <code>applicationCategory: BusinessApplication</code>, an <code>offers</code> block, and <code>aggregateRating</code> only if the reviews genuinely exist. Validate in the Rich Results Test. Add FAQPage where you have a real FAQ."},
+    {p:1,tags:["SEO"],e:"S",t:"Unique title and meta description on every URL, no templated duplicates",d:"Once Section A2 ships, crawl with Screaming Frog and sort by duplicate title. Two pages with the same title means one of them is wasted."},
+    {p:1,tags:["CVR"],e:"S",t:"Open Graph and Twitter card tags with a purpose-built 1200×630 image",d:"Your audience shares on LinkedIn and in Salesforce communities. A missing OG image turns every share into a grey box and costs you the click."},
+    {p:1,tags:["SEO","CVR"],e:"M",t:"Instrument conversions before you change anything else",d:"GA4 events for demo request, free-setup request, AppExchange outbound click and pricing-page view; Search Console linked. You cannot prioritise by conversion impact without conversion data, and you cannot prove any of this worked without a baseline."},
+    {p:1,tags:["SEO"],e:"S",t:"Consistent URL conventions: lowercase, hyphenated, trailing slash decided once",d:"Pick one form and 301 the rest. Keep URLs short and keyword-bearing: <code>/salesforce-invoicing/</code>, not <code>/product/features/item-3/</code>."},
+    {p:2,tags:["SEO"],e:"S",t:"Breadcrumb navigation plus BreadcrumbList schema once you have hierarchy",d:"Only worth it after Section C and E exist. It improves SERP display and spreads internal link equity down the tree."},
+    {p:2,tags:["CVR"],e:"S",t:"A 404 page that routes people back to pricing, features and demo booking",d:"Low traffic, but it is pure salvage of visitors you already paid for."},
+    {p:2,tags:["SEO"],e:"S",t:"Decide on geo strategy before adding hreflang",d:"UPI support signals an India focus while the rest of the copy reads US/EU. Serve one site with clear currency and compliance statements, or genuinely localise. Do not fragment a thin site further."}
+  ]
+},
+{
+  id:"b", code:"Section B", title:"Homepage",
+  note:"Today this page is your entire site in search engines’ eyes and the destination for almost all paid and referral traffic. Every one of the ten audit dimensions applies here first.",
+  items:[
+    {p:0,tags:["SEO","CVR"],e:"S",t:"Title: lead with the category, keep the brand at the end",d:"Current: <code>ZapBills | Salesforce-Native Billing &amp; Payment App</code>. The first words carry the most weight and are spent on a brand with no search demand yet. Test <code>Salesforce Billing &amp; Invoicing App | ZapBills</code>. Stay under about 60 characters so it does not truncate."},
+    {p:0,tags:["CVR"],e:"S",t:"Meta description: two differentiators plus one number, 140–155 characters",d:"It is not a ranking factor; it is ad copy that decides your click share. Draft: “Generate invoices inside Salesforce and collect payment by secure link. 100% native, no sync. Free install by our team — book a 20-minute demo.”"},
+    {p:0,tags:["SEO"],e:"S",t:"Exactly one H1, containing the category phrase",d:"Verify: a slogan-only H1 (“Get paid faster”) throws away your strongest on-page signal. “Billing and payments, native to Salesforce” says the same thing and ranks."},
+    {p:0,tags:["SEO"],e:"M",t:"Headings are real h1–h3 tags in descending order, with no levels skipped",d:"Verify: check for <code>div</code> or <code>span</code> styled to look like headings, decorative eyebrows marked up as H3, and H2s that jump straight to H4. Run any heading-outline extension over the page."},
+    {p:0,tags:["SEO","CVR"],e:"M",t:"Pick one primary keyword for this page and place it in all six positions",d:"Title, H1, first 100 words, one H2, one image alt, and the URL. Choose between “Salesforce billing app” and “Salesforce invoicing app” on volume, then reserve the loser for its own page in Section C so the two never compete."},
+    {p:0,tags:["CVR"],e:"M",t:"Consolidate to one primary CTA; demote the second",d:"You currently push both “Request a demo” and “free installation”. Two equal-weight asks reduce both. Make the free install the primary button (it is the lower-friction, more distinctive offer) and demo the secondary ghost button — or the reverse, but decide."},
+    {p:0,tags:["CVR"],e:"M",t:"Repeat the primary CTA at four points, not just at the bottom",d:"Hero, immediately after the how-it-works block, after the proof section, and in a sticky mobile bar. Most visitors never reach a single bottom-of-page CTA."},
+    {p:0,tags:["SEO","CVR"],e:"L",t:"Add a “How it works inside Salesforce” block with real screenshots",d:"Three or four steps: create the invoice from a record, send the payment link, customer pays by card/UPI/wallet, status writes back automatically. This is the single highest-intent content an ISV can publish, it is what buyers scan for, and it is where your “native” claim becomes credible."},
+    {p:0,tags:["CVR"],e:"M",t:"Move proof above the fold",d:"An AppExchange rating, a review count or three customer logos placed directly under the hero moves conversion more than any copy rewrite. If you do not have them yet, Section G is now urgent."},
+    {p:0,tags:["SEO","CVR"],e:"M",t:"Above the fold on a 390×844 viewport: what it is, who it is for, one CTA",d:"Test on an actual phone, not a resized desktop window. If the visitor has to scroll to learn that this lives inside Salesforce, the fold is wrong."},
+    {p:0,tags:["SEO"],e:"M",t:"Descriptive alt text on every product screenshot",d:"“ZapBills invoice record on a Salesforce opportunity, with a generated payment link” — not <code>screenshot1.png</code>, not empty, not the keyword repeated. Decorative dividers get <code>alt=\"\"</code>."},
+    {p:0,tags:["SEO","CVR"],e:"M",t:"Images: WebP/AVIF, explicit width and height, lazy below the fold",d:"Width and height attributes prevent layout shift. The hero gets <code>fetchpriority=\"high\"</code> and no lazy attribute; everything below gets <code>loading=\"lazy\"</code>. Target under 150KB per screenshot."},
+    {p:1,tags:["SEO"],e:"S",t:"Descriptive image filenames",d:"<code>salesforce-invoice-payment-link.webp</code> beats <code>Group-47-copy-2.png</code>. Free signal, thirty minutes of work."},
+    {p:1,tags:["CVR"],e:"M",t:"Crop Salesforce screenshots to the relevant panel",d:"Full-org screenshots become illegible mush at 390px wide. Crop to the record, the invoice, or the payment page — whatever the caption is about."},
+    {p:1,tags:["SEO"],e:"M",t:"Each H2 answers one buyer question, in the order they ask it",d:"What is it → how does it work in my org → how do my customers pay → is it secure and compliant → what does it cost → who else uses it. Headings are the page outline the skimmer reads."},
+    {p:1,tags:["SEO","CVR"],e:"M",t:"Replace three benefit claims with evidence",d:"“Faster”, “easier” and “seamless” are unfalsifiable and therefore unpersuasive. Swap in the specifics you already have: settlement in two days, install by our team at no cost, no third-party sync layer, cards/UPI/wallets."},
+    {p:1,tags:["SEO","CVR"],e:"M",t:"Add an FAQ block that answers the objections buyers actually raise",d:"Is it genuinely native or a connector? Which gateways? What are the transaction fees? How does it sit alongside Salesforce CPQ or Revenue Cloud? ACH and UPI? Where does card data live? These double as featured-snippet candidates and as sales-cycle shorteners."},
+    {p:1,tags:["CVR"],e:"M",t:"Add a security and compliance strip",d:"PCI handling, data residency, Salesforce security review status, managed-package details. Enterprise Salesforce buyers filter on this before they book anything."},
+    {p:1,tags:["SEO"],e:"M",t:"Link out to every money page with descriptive anchor text",d:"“Salesforce invoicing”, not “Learn more”. The homepage holds the most authority on the site; where it points determines what else can rank."},
+    {p:1,tags:["SEO"],e:"M",t:"Rebuild the footer as an intent-grouped link block",d:"Product / Use cases / Compare / Resources / Company. Real pages only — a footer full of dead anchors is worse than a short one."},
+    {p:1,tags:["CVR"],e:"S",t:"Label CTAs with the outcome, not the mechanism",d:"“Get ZapBills installed free” and “Book a 20-minute demo” both beat “Submit” and “Contact us”. Naming the duration measurably lifts demo-form completion."},
+    {p:1,tags:["CVR"],e:"S",t:"Cut the form to name, work email, company, org size",d:"Every additional field costs completions. Enrich the rest from the email domain after the fact."},
+    {p:1,tags:["CVR"],e:"S",t:"Risk-reversal microcopy directly under the primary button",d:"“Free install and configuration. No contract. Runs entirely in your own org.” One line, placed where the hesitation happens."},
+    {p:1,tags:["SEO","CVR"],e:"M",t:"Order sections the way an ISV buyer evaluates",d:"Hero → native proof / how it works → capabilities → payment methods and integrations → proof → offer and pricing → FAQ → final CTA. Anything that asks for trust before it has earned it converts worse."},
+    {p:1,tags:["CVR"],e:"S",t:"Mobile: tap targets at least 44px with 8px of separation",d:"Check the nav toggle, form fields, and any cookie banner. The consent banner covering the hero CTA on a 390px screen is a classic silent conversion killer."},
+    {p:1,tags:["CVR"],e:"S",t:"Mobile: no horizontal scroll at 320px, body text at least 16px",d:"Comparison tables and wide screenshots are the usual culprits; give them their own scroll container rather than letting the page scroll sideways."},
+    {p:1,tags:["CVR"],e:"M",t:"Sticky bottom CTA bar on mobile",d:"One button, dismissible, appearing after the first scroll. On a long mobile page this is typically the largest single conversion gain available."},
+    {p:1,tags:["CVR"],e:"S",t:"Forms: correct input types, autocomplete attributes, visible labels",d:"<code>type=\"email\"</code> and <code>inputmode</code> summon the right keyboard; placeholder-only labels vanish the moment someone starts typing and are an accessibility failure."},
+    {p:1,tags:["SEO"],e:"S",t:"Keep supporting keyword variants natural and bounded",d:"Invoice in Salesforce, payment links, collect payments in Salesforce, native billing. Three or four mentions of the primary phrase in body copy is plenty; beyond that you are paying a readability tax for nothing."},
+    {p:2,tags:["SEO"],e:"S",t:"Work in the entity vocabulary of the category",d:"AppExchange, managed package, Sales Cloud, opportunity, dunning, reconciliation, settlement. Google associates these with the topic; using them naturally reinforces relevance without stuffing."},
+    {p:2,tags:["CVR"],e:"S",t:"Constrain running text to about 65–75 characters per line on desktop",d:"Edge-to-edge paragraph text on a wide monitor reads as unfinished and measurably reduces how much of it gets read."},
+    {p:2,tags:["CVR"],e:"S",t:"Persistent nav CTA button, visually distinct from the nav links",d:"It should not look like another menu item. This is the CTA that catches people who scrolled back up to decide."},
+    {p:2,tags:["SEO","CVR"],e:"M",t:"Run the “so what?” pass over every section",d:"Read each heading and first sentence aloud and ask what a Salesforce admin does differently because of it. Cut or rewrite anything with no answer. Adjective density is the enemy of a technical buyer."},
+    {p:2,tags:["CVR"],e:"S",t:"Any embedded video: no autoplay with sound, and not the LCP element",d:"Poster image first, play on interaction. An autoplaying hero video is both a bounce driver and a Core Web Vitals problem."}
+  ]
+},
+{
+  id:"c", code:"Section C", title:"Feature pages (to build)",
+  note:"These are the URLs that let you target more than one keyword. Four pages, one primary phrase each, no overlap. Build them before the blog.",
+  items:[
+    {p:0,tags:["SEO"],e:"L",t:"Ship four feature pages with one primary keyword each",d:"<code>/salesforce-invoicing/</code>, <code>/salesforce-payment-links/</code>, <code>/recurring-billing-salesforce/</code>, <code>/payment-reconciliation-salesforce/</code>. Map the keyword to the URL in a sheet before writing, so nothing cannibalises."},
+    {p:0,tags:["SEO","CVR"],e:"L",t:"800–1,400 words each, with two real screenshots and a 60–90 second clip",d:"Below roughly 600 words these read as doorway pages and rank poorly. The screenshots do more work than the prose — they prove the product exists."},
+    {p:1,tags:["SEO"],e:"S",t:"H1 phrased the way the buyer says it, not the way the roadmap says it",d:"“Send invoices from Salesforce”, not “Invoice Object Automation Module”."},
+    {p:1,tags:["SEO"],e:"S",t:"Fixed H2 skeleton across all four pages",d:"What it does → how you set it up → what it looks like in your org → what your customer sees → requirements and limits. Consistency helps both readers and crawlers, and makes the pages fast to write."},
+    {p:1,tags:["SEO"],e:"S",t:"Unique title and meta description per feature page",d:"Pattern: <code>[Keyword] | ZapBills</code> for the title; the description leads with the outcome and ends with the free-install offer."},
+    {p:1,tags:["SEO"],e:"M",t:"Link up, sideways and down from every feature page",d:"Up to the homepage, sideways to two sibling feature pages, down to one use-case page and to pricing. This is what turns four pages into a structure rather than four orphans."},
+    {p:1,tags:["CVR"],e:"S",t:"Same primary CTA as the homepage, plus one contextual mid-page CTA",d:"The mid-page CTA should reference the feature: “See payment links working in your org — free setup.”"},
+    {p:2,tags:["CVR"],e:"S",t:"A short requirements list on each page",d:"Salesforce edition, required permissions, supported gateways. It costs you a few unqualified demos and saves your sales team many more."}
+  ]
+},
+{
+  id:"d", code:"Section D", title:"Pricing page",
+  note:"You currently have no page that ranks for “ZapBills pricing”. Somebody else will — a competitor comparison post or a review site — and then they control the answer.",
+  items:[
+    {p:0,tags:["SEO","CVR"],e:"M",t:"Create /pricing/ even if pricing is quoted, not listed",d:"A page explaining the model, what drives cost, and what is included converts far better than no page. It also captures the highest-intent branded query there is."},
+    {p:0,tags:["CVR"],e:"S",t:"State the model plainly in the first paragraph",d:"“No upfront fees, no contracts” is a good start but incomplete. Buyers who cannot estimate a number leave to find one, and they find it on a competitor's site."},
+    {p:1,tags:["SEO"],e:"S",t:"Title and meta written for the branded query",d:"<code>ZapBills Pricing | Salesforce Billing App Costs</code>, with a description that names the model and the free setup."},
+    {p:1,tags:["CVR"],e:"M",t:"Give the free install and configuration its own boxed offer with its own CTA",d:"It is your most distinctive commercial term. Right now it is buried in body copy on the homepage."},
+    {p:1,tags:["CVR"],e:"M",t:"A factual fee FAQ",d:"Gateway fees, settlement timing (own the two-day claim here), currency conversion, minimums, what happens at renewal. Every unanswered fee question is a stalled deal."},
+    {p:1,tags:["SEO","CVR"],e:"M",t:"One honest comparison line against transaction-fee-based competitors",d:"Only if your model is genuinely better on cost, and only with verifiable numbers. Vague superiority claims on a pricing page reduce trust."},
+    {p:2,tags:["SEO"],e:"S",t:"Offer / PriceSpecification schema once you publish real numbers",d:"Skip it while pricing is “contact us” — empty offer markup does nothing."}
+  ]
+},
+{
+  id:"e", code:"Section E", title:"Use-case and comparison pages",
+  note:"The growth engine. Comparison terms are the highest-intent, lowest-competition queries you can realistically win, and the people searching them are already in market.",
+  items:[
+    {p:0,tags:["SEO","CVR"],e:"L",t:"Build three alternative pages: Chargent, Blackthorn, FinDock",d:"<code>/vs/chargent/</code> and siblings. These competitors already own the category listicles; “[competitor] alternative” is where you meet their traffic at the decision point rather than competing for the head term."},
+    {p:0,tags:["CVR"],e:"M",t:"Comparison pages must be a table of verifiable facts, not adjectives",d:"Native versus connector, settlement time, payment methods, install effort, contract terms. Factual comparisons convert better, survive legal review, and do not age into embarrassment."},
+    {p:1,tags:["SEO","CVR"],e:"L",t:"Four industry pages where billing-in-Salesforce is a known pain",d:"Professional services, SaaS subscriptions, education, nonprofits. Each targets “billing software for [industry] on Salesforce” style intent."},
+    {p:1,tags:["CVR"],e:"M",t:"Each use-case page opens with the buyer's problem in their own words",d:"Problem → how it works for them → screenshot → proof → CTA. A feature list with the industry name swapped in fools nobody and ranks accordingly."},
+    {p:1,tags:["SEO"],e:"M",t:"Interlink the cluster deliberately",d:"Every use-case page links to two feature pages and to pricing; the homepage links to your three strongest use-case pages. Orphaned pages do not rank, however good they are."},
+    {p:1,tags:["SEO"],e:"S",t:"Unique H1 and title per page, with no two targeting the same phrase",d:"Keep the keyword map current as this section grows — cannibalisation is the standard failure mode of a fast-expanding site."},
+    {p:2,tags:["CVR"],e:"M",t:"Add one real customer story per industry as you win them",d:"A single named story with a number outperforms four generic industry pages. Replace, do not accumulate."}
+  ]
+},
+{
+  id:"f", code:"Section F", title:"Blog and resources",
+  note:"Lower priority than Sections C–E, and worth almost nothing until those exist. The blog earns attention; the product pages convert it.",
+  items:[
+    {p:1,tags:["SEO"],e:"L",t:"Build a resources hub targeting pre-purchase questions",d:"“How to create an invoice in Salesforce”, “how to collect payments in Salesforce without a third-party app”, “Salesforce Billing versus a native billing app”. Informational queries your buyers run weeks before they search for a vendor."},
+    {p:1,tags:["SEO","CVR"],e:"S",t:"Every post ends with a contextual CTA to its matching feature page",d:"The post ranks, the feature page converts. A post whose only CTA is the newsletter wastes the visit."},
+    {p:1,tags:["SEO"],e:"S",t:"Hub links to every post; every post links back to the hub and one money page",d:"This is the whole internal-linking job for a blog. Skip it and posts sit orphaned three clicks deep."},
+    {p:2,tags:["SEO"],e:"M",t:"Two useful posts a month beats one long pillar",d:"Cadence and coverage of real queries outperform length on a young domain with little authority."},
+    {p:2,tags:["SEO"],e:"S",t:"Author bylines, publish dates and visible updates",d:"Experience and trust signals matter disproportionately for a domain with no history in a money-adjacent category."},
+    {p:2,tags:["SEO"],e:"S",t:"Image optimisation rules apply here too",d:"Compressed WebP, descriptive filenames, real alt text. Blog images are the usual place where the discipline from Section B quietly lapses."}
+  ]
+},
+{
+  id:"g", code:"Section G", title:"Off-site assets that decide the deal",
+  note:"Not on-page, but they gate conversion for a Salesforce ISV more than most on-page work does — and two of them will outrank your own site for your own brand.",
+  items:[
+    {p:0,tags:["SEO","CVR"],e:"M",t:"Complete the AppExchange listing and link it to zapbills.com",d:"It will rank for your brand name whether or not you invest in it. Full screenshots, a demo video, a clear description using your category keywords, and an outbound link to your site."},
+    {p:0,tags:["CVR"],e:"M",t:"Get five to ten genuine AppExchange reviews",d:"Review count is the strongest single conversion lever in the Salesforce ecosystem. Ask your installed customers directly; nothing on your website substitutes for it."},
+    {p:1,tags:["SEO","CVR"],e:"M",t:"Get into the roundups that already rank for your terms",d:"sfapps.info's invoicing roundup and similar category lists rank for the queries you want and do not mention you. Emailing those editors is faster and cheaper than trying to outrank them."},
+    {p:1,tags:["SEO","CVR"],e:"M",t:"Claim G2 and Capterra profiles",d:"They rank for “Salesforce billing software” and they are where buyers go to sanity-check a vendor they have not heard of."},
+    {p:1,tags:["SEO"],e:"S",t:"Consistent brand entity across LinkedIn, Crunchbase and the Astonous parent brand",d:"Same name, same description, same URL, cross-referenced in <code>sameAs</code>. This is what eventually resolves the contested brand SERP in item A9."},
+    {p:2,tags:["SEO"],e:"M",t:"Presence in Salesforce partner directories and community channels",d:"Trailblazer community, partner listings. Slow-building entity signals, but cheap and durable."}
+  ]
+}
+];
+
+(function(){
+  const KEY = "zapbills-seo-audit-v1";
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  const host = document.getElementById("sections");
+  const toc = document.getElementById("toc");
+  const esc = s => s.replace(/&(?![a-z#0-9]+;)/gi, "&amp;");
+  let total = 0;
+
+  SECTIONS.forEach(sec => {
+    const s = document.createElement("section");
+    s.className = "section";
+    s.id = sec.id;
+    let rows = "";
+    sec.items.forEach((it, i) => {
+      const key = sec.id + "-" + i;
+      total++;
+      const done = !!state[key];
+      const tags = it.tags.map(t => '<span class="chip tag-' + t.toLowerCase() + '">' + t + '</span>').join("");
+      rows +=
+        '<div class="row' + (done ? " done" : "") + '" data-p="' + it.p + '" data-key="' + key + '">' +
+          '<input type="checkbox" id="' + key + '"' + (done ? " checked" : "") + '>' +
+          '<div><label class="t" for="' + key + '">' + esc(it.t) + '</label><div class="d">' + it.d + '</div></div>' +
+          '<div class="meta"><span class="chip p' + it.p + '">P' + it.p + '</span>' + tags + '<span class="chip eff">' + it.e + '</span></div>' +
+        '</div>';
+    });
+    s.innerHTML =
+      '<div class="section-head"><h2>' + sec.title + '</h2><span class="code">' + sec.code + ' &middot; ' + sec.items.length + ' items</span></div>' +
+      '<p class="section-note">' + sec.note + '</p>' +
+      '<div class="rows">' + rows + '</div>';
+    host.appendChild(s);
+
+    const li = document.createElement("li");
+    li.innerHTML = '<a href="#' + sec.id + '">' + sec.title + '<span class="n" data-tocfor="' + sec.id + '"></span></a>';
+    toc.appendChild(li);
+  });
+
+  const countEl = document.getElementById("count");
+  const barEl = document.getElementById("bar");
+  const p0El = document.getElementById("p0left");
+
+  function refresh(){
+    let done = 0, p0open = 0;
+    SECTIONS.forEach(sec => {
+      let sDone = 0;
+      sec.items.forEach((it, i) => {
+        const on = !!state[sec.id + "-" + i];
+        if (on) { done++; sDone++; }
+        else if (it.p === 0) p0open++;
+      });
+      const n = toc.querySelector('[data-tocfor="' + sec.id + '"]');
+      if (n) n.textContent = sDone + "/" + sec.items.length;
+    });
+    countEl.innerHTML = done + ' <span>/ ' + total + ' done</span>';
+    barEl.style.width = (total ? (done / total) * 100 : 0) + "%";
+    p0El.textContent = p0open === 0 ? "All P0 items cleared." : p0open + " P0 item" + (p0open === 1 ? "" : "s") + " still open";
+  }
+
+  host.addEventListener("change", e => {
+    const box = e.target;
+    if (box.type !== "checkbox") return;
+    const row = box.closest(".row");
+    state[row.dataset.key] = box.checked;
+    if (!box.checked) delete state[row.dataset.key];
+    row.classList.toggle("done", box.checked);
+    save();
+    refresh();
+  });
+
+  document.querySelectorAll("[data-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      document.querySelectorAll(".row").forEach(r => {
+        r.hidden = f !== "all" && Number(r.dataset.p) > Number(f);
+      });
+      document.querySelectorAll(".section").forEach(s => {
+        s.hidden = !s.querySelector(".row:not([hidden])");
+      });
+    });
+  });
+
+  document.getElementById("reset").addEventListener("click", () => {
+    state = {};
+    save();
+    document.querySelectorAll(".row").forEach(r => {
+      r.classList.remove("done");
+      r.querySelector("input").checked = false;
+    });
+    refresh();
+  });
+
+  refresh();
+})();
+</script>
